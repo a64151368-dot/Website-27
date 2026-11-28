@@ -55,9 +55,10 @@
     "Prof-and-obmin": { t: "Професійні спільноти та обмін досвідом", m: "A", hub: "#m4-1", top: 1,
       w: "Чим я ділюся з колегами: виступи на педрадах з текстами, керівництво МО, тижні МІФ, батьківський всеобуч." },
     "Prof-spilnota": { t: "Професійні спільноти", m: "N", hub: "#m4-1",
-      w: "Спільноти, у яких я навчаюся й працюю: тьюторські програми, EdTech-спільноти, програма стійкості." },
-    "Obmin-dosvid": { t: "Обмін досвідом", m: "N", hub: "#m4-1",
-      w: "Заходи, де я обмінювалася досвідом з колегами, і експертна робота." }
+      w: "Спільноти, у яких я навчаюся й працюю: тьюторка з математики в проєкті «Освітній Суп» ГО «Навчай для України» (2024–2026), EduStars Circle, WINWIN EdTech Centre, програма стійкості Education Cannot Wait." },
+    "Obmin-dosvid": { t: "Обмін досвідом", m: "N", hub: "#m4-1", k: [5, 4],
+      w: "Чотири напрями: міні-EdCamp Dnipro «Сильніші разом» (03.05.2025), асесорка Global Teacher Prize Ukraine (липень 2025), курси «Освіченої ініціативи» (травень 2025), група підтримки освітян «Поруч» (6 зустрічей, 2025) — і що з цього я перенесла на свої уроки.",
+      ev: [["Сертифікат ГО «ЕдКемп Україна», 9 год, 0,3 ЄКТС", ""], ["Подяка Global Teacher Prize Ukraine 2025", ""], ["Сертифікати ЮНІСЕФ (PSEA) і «Зрозуміло!»", ""]] }
   };
 
   var api = { HUB: HUB, MARKS: MARKS, COMPS: COMPS, SITES: SITES };
@@ -79,7 +80,7 @@
     h += '<div class="pk-row">' + api.mark(s.m) + api.comps(s.k) + "</div>";
     if (s.w) h += '<p class="pk-w">' + s.w + "</p>";
     if (s.r) h += '<p class="pk-r"><b>Результат</b> ' + s.r + "</p>";
-    if (s.ev && s.ev.length) h += '<p class="pk-ev"><b>Докази</b> ' + s.ev.map(function (e) { return '<a href="' + e[1] + '" target="_blank" rel="noopener">' + e[0] + "</a>"; }).join(" · ") + "</p>";
+    if (s.ev && s.ev.length) h += '<p class="pk-ev"><b>Докази</b> ' + s.ev.map(function (e) { return e[1] ? '<a href="' + e[1] + '" target="_blank" rel="noopener">' + e[0] + "</a>" : e[0]; }).join(" · ") + "</p>";
     if (opts.back) h += '<p class="pk-ev"><a class="pk-home" href="' + HUB + (s.hub || "#home") + '">← Повернутися до портфоліо</a></p>';
     return h + "</div>";
   };
