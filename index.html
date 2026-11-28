@@ -529,6 +529,8 @@ body.methodika-active .methodika-floaters{display:block}
 }
 @media(prefers-reduced-motion:reduce){.methodika-floaters{display:none!important}}
 </style>
+<script src="kit.js"></script>
+<script>window.PORTFOLIO&&document.write("<style>"+PORTFOLIO.CSS+"</style>")</script>
 <style id="atest-fixes">
 /* підпис під меню: що відвідувач побачить у розділі */
 .nshort{display:none}
@@ -552,6 +554,29 @@ body.methodika-active .methodika-floaters{display:block}
 /* вікно для власних сайтів */
 .dback{flex:none;border:0;border-radius:99px;padding:8px 14px;font:700 .88rem/1 inherit;background:var(--chip);color:var(--deep);cursor:pointer;box-shadow:0 4px 12px var(--sh)}
 .dback[hidden]{display:none}
+.dpass{margin:-4px 16px 10px 22px}.dpass[hidden]{display:none}
+.dpass .pk-pass{font-size:13px}.dpass .pk-w{display:inline;margin:0 0 0 8px}.dpass .pk-row{display:inline-flex}
+.dpass .pk-r{margin-top:4px}
+@media(max-width:760px){.dpass .pk-w{display:none}.dpass{margin:-6px 12px 8px}}
+.navcap .pk-mark{vertical-align:1px}
+.ms{max-width:1180px;margin:0 auto;padding:0 4px 40px}
+.ms-lead{font-size:1.05rem;line-height:1.6;color:var(--ink);max-width:78ch}
+.ms-leg{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:10px 0 18px;font-size:.9rem;color:var(--txt)}
+.ms-leg>span:first-child{font-weight:800;color:var(--deep);margin-right:4px}
+.ms-grid{display:grid;align-items:start;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.ms-c{display:grid;grid-template-columns:46px 1fr;gap:14px;padding:18px;border-radius:24px;background:var(--glass);border:1px solid var(--edge);box-shadow:0 12px 30px var(--sh);backdrop-filter:blur(14px)}
+.ms-n{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:700 22px/1 Georgia,serif;color:#fff;background:linear-gradient(135deg,var(--p),var(--p2))}
+.ms-c h3{margin:2px 0 2px;font-family:Georgia,"Times New Roman",serif;color:var(--deep);font-size:1.15rem}
+.ms-d{margin:0 0 10px;color:var(--txt);font-size:.9rem}
+.ms-ev{display:grid;gap:8px}
+.ms-site{display:grid;gap:4px;justify-items:start;padding:10px 12px;border-radius:16px;background:var(--chip);border:1px solid var(--edge);text-decoration:none;color:var(--ink)}
+.ms-site:hover{background:#fff}
+.ms-site b{font-size:.95rem;color:var(--deep)}
+.ms-r{font-size:.82rem;color:var(--txt)}
+.ms-h{font-family:Georgia,"Times New Roman",serif;color:var(--deep);margin:26px 0 10px}
+.ms-more{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.ms-note{margin-top:18px;font-size:.86rem;color:var(--txt)}
+
 .dov .dwin{width:min(1280px,100%)!important}
 .dov{background:rgba(20,40,45,.28)!important;backdrop-filter:blur(3px)}
 @media(max-width:760px){.embed .efr iframe{height:auto!important;min-height:0!important;aspect-ratio:390/545}}
@@ -1120,6 +1145,21 @@ h1 {
   }]
 };
 
+
+/* ═══ Методична система: центр портфоліо, дочірні сайти — докази ═══ */
+(function(){var P=window.PORTFOLIO;if(!P)return;var S=P.SITES,G="https://a64151368-dot.github.io/";
+ function link(r){var s=S[r];return `<a class="ms-site" href="${G+r}/" target="_blank" rel="noopener">${P.mark(s.m)}<b>${s.t}</b>${s.r?`<span class="ms-r">${s.r}</span>`:""}</a>`}
+ var comps=Object.keys(P.COMPS).map(function(k){var c=P.COMPS[k],ev=Object.keys(S).filter(function(r){return (S[r].k||[]).indexOf(+k)>-1});
+  return `<article class="ms-c"><div class="ms-n">${k}</div><div><h3>${c.t}</h3><p class="ms-d">${c.d}</p><div class="ms-ev">${ev.map(link).join("")}</div></div></article>`}).join("");
+ var more=["Profile-site","certificates","Publication","Prof-and-obmin","Prof-spilnota","Obmin-dosvid"].map(link).join("");
+ var html=`<section class="ms" aria-label="Методична система">
+ <p class="ms-lead">Авторська методична система <b>«Персоналізоване навчання математики й фізики для подолання освітніх втрат»</b>. Головний сайт — її центр; кожен окремий сайт портфоліо — доказ одного зі складників.</p>
+ <div class="ms-leg"><span>Позначки на всіх сайтах:</span>${P.mark("A")} створено мною ${P.mark("N")} де я навчалася ${P.mark("D")} офіційні документи</div>
+ <div class="ms-grid">${comps}</div>
+ <h3 class="ms-h">Документи й поширення досвіду</h3><div class="ms-ev ms-more">${more}</div>
+ <p class="ms-note">Кожен сайт відкривається у вікні поверх портфоліо. На сайтах, відкритих окремо, унизу ліворуч є кнопки «← Портфоліо» та «ⓘ Про сторінку» з тим самим паспортом.</p></section>`;
+ DATA.push({e:"🧭",t:"Методична система",d:"",pages:[{t:"Методична система",b:[{k:"html",html:html}]}]});
+})();
 const FLAT=[[-1,0],...DATA.flatMap((M,i)=>M.pages.map((_,j)=>[i,j]))];
 const name=([m,p])=>m<0?"Головна":`${DATA[m].t}: ${DATA[m].pages[p].t}`;
 const go=(m,p=0)=>{location.hash=m<0?"home":`m${m+1}-${p+1}`};
@@ -1155,11 +1195,11 @@ function setCur(){const h=location.hash,r=/^#m(\d+)-(\d+)$/.exec(h),cur=r&&DATA[
  $$("#topnav a").forEach(a=>{
   const target=a.getAttribute("href");
   const active=target===cur||(target==="#m2-1"&&r&&+r[1]===2)||(target==="#m3-1"&&r&&+r[1]===3)||(target==="#m4-1"&&r&&+r[1]===4)||(target==="#m5-1"&&r&&+r[1]===5);
-  active?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current");if(active){const d=NAVD.find(x=>x[0]===target);$("#navcap").innerHTML=d?`<b>${d[1]}</b> · ${d[3]}`:""}
+  active?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current");if(active){const d=NAVD.find(x=>x[0]===target),P=window.PORTFOLIO,mk={"#m1-1":"D","#m2-1":"A","#m4-1":"A"}[target];$("#navcap").innerHTML=d?`${P&&mk?P.mark(mk)+" ":""}<b>${d[1]}</b> · ${d[3]}`:""}
  })}
 function navClick(e){const a=e.target.closest("a[href^='#']");if(!a)return;e.preventDefault();const h=a.getAttribute("href");instant=true;setTimeout(()=>instant=false,400);
  if((location.hash||"#home")===h)route();else location.hash=h}
-const NAVD=[["#home", "Головна", "Головна", "Картка вчительки: освіта, стаж, кваліфікація, кредо, методична проблема"], ["#m1-1", "Професійний профіль", "Профіль", "Документи: освіта, індивідуальна освітня траєкторія, попередній атестаційний лист, сертифікати"], ["#m2-1", "Методика", "Методика", "Дев’ять напрямів методичної роботи: цифрові інструменти, подолання освітніх втрат, публікації"], ["#m3-1", "Освітні проекти та тьюторство", "Тьюторство", "Тьюторські заходи й технологія Catch-Up: чого навчилася і як застосувала на уроках"], ["#m4-1", "Професійні спільноти та обмін досвідом", "Спільноти й досвід", "Де я навчалася з колегами і чим ділюся сама: виступи, МО, тижні МІФ"]];
+const NAVD=[["#home", "Головна", "Головна", "Картка вчительки: освіта, стаж, кваліфікація, кредо, методична проблема"], ["#m5-1", "Методична система", "Система", "П’ять складників моєї методичної системи і сайти, що їх підтверджують"], ["#m1-1", "Професійний профіль", "Профіль", "Документи: освіта, індивідуальна освітня траєкторія, попередній атестаційний лист, сертифікати"], ["#m2-1", "Методика", "Методика", "Дев’ять напрямів методичної роботи: цифрові інструменти, подолання освітніх втрат, публікації"], ["#m3-1", "Освітні проекти та тьюторство", "Тьюторство", "Тьюторські заходи й технологія Catch-Up: чого навчилася і як застосувала на уроках"], ["#m4-1", "Професійні спільноти та обмін досвідом", "Спільноти й досвід", "Де я навчалася з колегами і чим ділюся сама: виступи, МО, тижні МІФ"]];
 $("#topnav").innerHTML=NAVD.map(([h,t,s,d])=>`<a href="${h}" title="${d}"><span class="nfull">${t}</span><span class="nshort">${s}</span></a>`).join("");
 $("#topnav").onclick=navClick;document.addEventListener("click",e=>{if(e.target.closest(".cta a,.method-actions a"))navClick(e)});
 addEventListener("hashchange",route);
@@ -1467,8 +1507,10 @@ header .bar-top{display:flex;align-items:center;justify-content:center;min-width
   if(u.host!==HOST)return false;if(/\.(pdf|docx?|pptx?|xlsx?|zip|png|jpe?g)$/i.test(u.pathname))return false;
   var here=doc.defaultView&&doc.defaultView.location;if(here&&u.pathname===here.pathname&&u.host===here.host)return false;return u.href}
  function show(t,u){stack.push({t:t,u:u});render()}
- function render(){var c=stack[stack.length-1];if(!c)return;docModal({t:c.t,u:c.u,o:c.u});back.hidden=stack.length<2;
+ function render(){var c=stack[stack.length-1];if(!c)return;docModal({t:c.t,u:c.u,o:c.u});back.hidden=stack.length<2;pass(c.u);
   var f=document.querySelector("#dbd iframe");if(f)f.addEventListener("load",function(){hook(f);try{var tt=(f.contentDocument.title||"").split(/ [·|] /)[0].trim();if(tt){c.t=tt;document.getElementById("dtt").textContent=tt}}catch(e){}})}
+ var pz=document.createElement("div");pz.className="dpass";hd.parentNode.insertBefore(pz,hd.nextSibling);
+ function pass(u){var P=window.PORTFOLIO,r=P&&P.repoOf(u),s=r&&P.SITES[r];pz.hidden=!s;pz.innerHTML=s?P.passport(s):""}
  back.onclick=function(){stack.pop();render()};
  var x=document.getElementById("dx");x.addEventListener("click",function(){stack=[]});
  dov.addEventListener("click",function(e){if(e.target===dov)stack=[]});
