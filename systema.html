@@ -149,15 +149,69 @@ h1 em{font-style:italic;font-weight:600;color:var(--teal)}
 .dt dd a{display:inline-block;margin:4px 6px 0 0;padding:3px 10px;border-radius:99px;background:var(--cs);color:var(--ink);font-weight:800;font-size:13px;text-decoration:none}
 .dt dd a:hover{background:var(--c);color:#fff}
 @media (max-width:760px){.lg{grid-template-columns:1fr;grid-template-areas:"c" "s1" "s2" "r"}.dt dl{grid-template-columns:1fr;gap:2px}.dt dt{padding-top:8px}}
+.blk{margin-top:28px}
+.blk h3,.sec{display:flex;align-items:center;justify-content:center;gap:10px;font:700 clamp(21px,2.4vw,28px)/1.2 var(--serif);color:var(--ink);text-align:center;margin:0 0 14px}
+.sec{margin-top:30px}
+.blk h3 i,.sec i{font-style:normal;flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--teal);color:#fff;font:800 17px/1 var(--sans)}
+.pm{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px}
+.pm-c{background:#fff;border-radius:var(--r);padding:16px 18px;box-shadow:var(--sh)}
+.pm-c p{margin:0;font-size:15.5px}
+.pm-goal{background:linear-gradient(140deg,#ffffff,#eaf6f2)}
+.rs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.rs-c{background:#fff;border-radius:var(--r);padding:16px;box-shadow:var(--sh);display:grid;gap:6px;align-content:start}
+.rs-c b{font:800 26px/1.1 var(--sans);color:var(--teal)}
+.rs-c span{font-size:14px}
+.rs-c a{justify-self:start;display:inline-block;padding:4px 11px;border-radius:99px;background:#e3f2ee;color:var(--ink);font-weight:800;font-size:13px;text-decoration:none}
+.rs-c a:hover{background:var(--teal);color:#fff}
+.lim{margin-top:12px;padding:14px 18px;border-radius:18px;background:#fff8ea;border:1.5px dashed #e2c38c;font-size:14.5px}
+.rp{list-style:none;counter-reset:r;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.rp li{counter-increment:r;position:relative;background:#fff;border-radius:var(--r);padding:38px 16px 16px;box-shadow:var(--sh);font-size:14.5px}
+.rp li::before{content:counter(r);position:absolute;left:16px;top:10px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--teal2);color:#fff;font-weight:800;font-size:13px}
+.rp li b{display:block;color:var(--ink)}
+.rp-n{margin:14px 0 8px;font-weight:700;color:var(--mute)}
+.rp-l a{--c:var(--teal);--cs:#e3f2ee}
+@media (max-width:900px){.pm{grid-template-columns:1fr}.rs,.rp{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.rs,.rp{grid-template-columns:1fr}}
+.rp-l{display:flex;flex-wrap:wrap;gap:8px}
+.rp-l a{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:99px;background:#fff;box-shadow:0 8px 20px -14px rgba(21,71,74,.5);color:var(--ink);text-decoration:none;font-size:14px;font-weight:800}
+.rp-l a::after{content:"↗";color:var(--teal)}
+.rp-l a:hover{background:var(--teal);color:#fff}.rp-l a:hover::after{color:#fff}
+.st .leaves{display:flex;flex-wrap:wrap;gap:6px}
+.st .leaves a{display:inline-flex;align-items:center;gap:5px;border-radius:99px;background:#e3f2ee;color:var(--ink);text-decoration:none;font-weight:800}
+.st .leaves a::after{content:"↗";color:var(--teal)}
+.st .leaves a:hover{background:var(--teal);color:#fff}
 </style>
 </head>
 <body>
 <div class="wrap">
+  <div class="top">
+    <a class="back" href="https://a64151368-dot.github.io/Website-27/#home">← Головна портфоліо</a>
+    <span class="crumb">Сіянко Алла Василівна · вчитель фізики і математики</span>
+  </div>
 
+  <header class="hd">
+    <span class="kick">Авторська методична система</span>
+    <h1>Авторська модель <em>персоналізованого навчання</em></h1>
+    <p class="sub2">Математика та фізика · подолання освітніх втрат</p>
+    <p class="chain"><span>Діагностика</span>→<span>індивідуальний маршрут</span>→<span>тьюторський супровід</span>→<span>рефлексія</span>→<b>поступ учня</b></p>
+    <p class="prob"><b>Методична проблема:</b> «Персоналізація навчання математики та фізики засобами тьюторства й цифрових технологій для подолання освітніх втрат».</p>
+    <p class="hint">Візуальна концепція моделі — «Зона зростання учня». Кожна віточка карти веде до доказів на моїх сайтах; нижче — логіка моделі й опис кожної гілки.</p>
+  </header>
+
+  <section class="blk" aria-labelledby="h-p1">
+    <h3 id="h-p1"><i>1</i>Проблема та мета</h3>
+    <div class="pm">
+      <div class="pm-c"><span class="lg-t">Чому виникла потреба</span>
+        <p>Після дистанційного навчання, тривог і відключень учні одного класу приходять на урок з дуже різними навчальними потребами з опорних тем. Однаковий темп і однакове завдання для всіх не дають кожному рухатися вперед: у 2022/2023 н. р. 28 із 67 річних оцінювань у моїх класах (41,8 %) були на початковому рівні.</p></div>
+      <div class="pm-c pm-goal"><span class="lg-t">Мета</span>
+        <p>Персоналізувати навчання математики й фізики засобами тьюторства й цифрових технологій так, щоб кожен учень мав свій маршрут, отримував підтримку і бачив власний поступ.</p></div>
+    </div>
+  </section>
+  <h3 class="sec"><i>2</i>Авторська модель: складники, їхня взаємодія та послідовність</h3>
 <section class="mm" aria-label="Ментальна карта методичної системи">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ic-phone" viewBox="-6 -8 82 90"><rect x="18" y="4" width="34" height="62" rx="7" fill="#DDF0FB" stroke="#36261E" stroke-width="2.6"/><rect x="23" y="12" width="24" height="40" rx="3" fill="#fff" stroke="#36261E" stroke-width="2"/><circle cx="35" cy="59" r="2.6" fill="#36261E"/><path d="M28 24h14M28 31h14M28 38h9" stroke="#3E9FD6" stroke-width="2.4" stroke-linecap="round"/></symbol><symbol id="ic-cal" viewBox="-6 -8 82 90"><rect x="6" y="14" width="58" height="52" rx="6" fill="#FFF0C4" stroke="#36261E" stroke-width="2.6"/><path d="M6 30h58" stroke="#36261E" stroke-width="2.6"/><rect x="6" y="14" width="58" height="16" rx="6" fill="#FF8A3D" stroke="#36261E" stroke-width="2.6"/><path d="M20 8v12M50 8v12" stroke="#36261E" stroke-width="3" stroke-linecap="round"/><text x="35" y="58" text-anchor="middle" font-family="Nunito,system-ui,sans-serif" font-weight="900" font-size="22" fill="#36261E">23</text></symbol><symbol id="ic-bulb" viewBox="-6 -8 82 90"><path d="M35 8c-14 0-24 10-24 23 0 9 5 14 9 19 3 3 4 6 4 9h22c0-3 1-6 4-9 4-5 9-10 9-19 0-13-10-23-24-23z" fill="#FFC23D" stroke="#36261E" stroke-width="2.6"/><path d="M25 64h20M27 70h16" stroke="#36261E" stroke-width="2.6" stroke-linecap="round"/><path d="M29 50c0-8 2-14 6-18 4 4 6 10 6 18" fill="none" stroke="#36261E" stroke-width="2" stroke-linecap="round"/><path d="M4 22l-5-3M66 22l5-3M35 0v-5M10 6l-4-4M60 6l4-4" stroke="#36261E" stroke-width="2.4" stroke-linecap="round"/></symbol><symbol id="ic-pencil" viewBox="-6 -8 82 90"><g transform="rotate(-38 35 40)"><rect x="24" y="0" width="22" height="58" rx="3" fill="#FFC23D" stroke="#36261E" stroke-width="2.6"/><rect x="24" y="0" width="22" height="10" rx="3" fill="#E2506B" stroke="#36261E" stroke-width="2.6"/><path d="M24 58l11 18 11-18z" fill="#FBEBD3" stroke="#36261E" stroke-width="2.6" stroke-linejoin="round"/><path d="M31 70l4 6 4-6z" fill="#36261E"/><path d="M35 12v44" stroke="#36261E" stroke-width="1.6" opacity=".5"/></g></symbol><symbol id="ic-cup" viewBox="-6 -8 82 90"><path d="M18 8h34v18c0 12-8 20-17 20S18 38 18 26z" fill="#FFC23D" stroke="#36261E" stroke-width="2.6"/><path d="M18 14H8c0 10 5 15 11 16M52 14h10c0 10-5 15-11 16" fill="none" stroke="#36261E" stroke-width="2.6"/><path d="M35 46v10M24 66h22l-3-10H27z" fill="#E0652A" stroke="#36261E" stroke-width="2.6" stroke-linejoin="round"/><path d="M35 16l2.6 5.4 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z" fill="#fff" stroke="#36261E" stroke-width="1.6"/></symbol><symbol id="ic-house" viewBox="-6 -8 82 90"><path d="M8 34L35 10l27 24" fill="none" stroke="#36261E" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 30v36h42V30" fill="#E6F4D6" stroke="#36261E" stroke-width="2.6"/><path d="M35 58c-9-6-13-10-13-15 0-4 3-7 6.5-7 3 0 5 2 6.5 4 1.5-2 3.5-4 6.5-4 3.5 0 6.5 3 6.5 7 0 5-4 9-13 15z" fill="#E2506B" stroke="#36261E" stroke-width="2.2"/><rect x="46" y="12" width="8" height="12" fill="#FF8A3D" stroke="#36261E" stroke-width="2.2"/></symbol><symbol id="ic-gift" viewBox="-6 -8 82 90"><rect x="8" y="30" width="54" height="38" rx="3" fill="#FFE1E7" stroke="#36261E" stroke-width="2.6"/><rect x="4" y="20" width="62" height="12" rx="3" fill="#FFD3DD" stroke="#36261E" stroke-width="2.6"/><path d="M35 20v48" stroke="#E2506B" stroke-width="7"/><path d="M35 20c-6-12-20-14-20-6 0 5 10 6 20 6zM35 20c6-12 20-14 20-6 0 5-10 6-20 6z" fill="#E2506B" stroke="#36261E" stroke-width="2.2"/></symbol></svg>
 <div class="mm-wrap">
-<p class="mm-hint">Кожна гілка: мета → що роблю → інструменти → підтвердження</p>
+<p class="mm-hint">Етапи 1 → 4 повторюються для кожного учня · безпека — умова, без якої цикл не працює · натисніть на віточку</p>
 <svg class="mm-svg" viewBox="0 0 1300 820" role="group" aria-label="Ментальна карта методичної системи: у центрі зона зростання учня, шість гілок ведуть до доказів на сайтах"><defs><filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter><path id="plate-arc" d="M452,500 Q650,556 848,500"/></defs><g class="mm-node" style="--c:#3A76C4;--cs:#E3EEFB;--d:0.15s" aria-label="Етап 1: Діагностика"><g class="mm-in">
 <path class="mm-br" d="M534.4,348.9 L533.0,341.9 L531.5,335.0 L529.9,328.2 L528.2,321.5 L526.5,314.9 L524.7,308.4 L522.8,302.0 L520.9,295.7 L518.9,289.5 L516.8,283.4 L514.6,277.5 L512.4,271.6 L510.1,265.8 L507.7,260.2 L505.2,254.6 L502.7,249.2 L500.1,243.8 L497.4,238.6 L494.7,233.5 L491.8,228.4 L488.9,223.5 L486.0,218.7 L483.0,214.0 L479.8,209.4 L476.7,204.9 L473.4,200.5 L470.1,196.2 L466.7,192.0 L463.3,187.9 L459.7,184.0 L456.1,180.1 L452.5,176.3 L448.7,172.7 L444.9,169.1 L441.0,165.7 L437.1,162.4 L433.1,159.1 L429.0,156.0 L424.9,153.0 L420.6,150.1 L419.4,151.9 L423.4,155.0 L427.3,158.2 L431.2,161.5 L434.9,164.8 L438.6,168.3 L442.3,171.9 L445.8,175.6 L449.3,179.3 L452.7,183.2 L456.0,187.2 L459.3,191.2 L462.4,195.4 L465.5,199.6 L468.6,204.0 L471.5,208.4 L474.4,212.9 L477.2,217.6 L479.9,222.3 L482.6,227.1 L485.2,232.1 L487.7,237.1 L490.1,242.2 L492.5,247.4 L494.8,252.7 L497.0,258.1 L499.1,263.7 L501.2,269.3 L503.2,275.0 L505.1,280.8 L507.0,286.7 L508.8,292.7 L510.5,298.8 L512.1,305.0 L513.7,311.3 L515.2,317.7 L516.6,324.2 L518.0,330.8 L519.3,337.5 L520.5,344.2 L521.6,351.1Z" filter="url(#rough)"/>
 <path class="mm-ul mm-ul-t" d="M420.0,151.0 Q407.2,152.0 394.5,151.0 Q381.7,153.2 368.9,152.2 Q356.1,152.0 343.4,151.0 Q330.6,153.2 317.8,152.2 Q305.1,152.0 292.3,151.0 Q279.5,153.2 266.7,152.2 Q254.0,152.0 241.2,151.0"/>
@@ -233,6 +287,143 @@ h1 em{font-style:italic;font-weight:600;color:var(--teal)}
 <ul class="mm-mob"><li style="--c:#3A76C4;--cs:#E3EEFB"><div class="mh"><svg class="mi" viewBox="-6 -8 82 90" aria-hidden="true"><use href="#ic-bulb"/></svg><b>1 · Діагностика</b></div><div class="ml"><a href="https://a64151368-dot.github.io/1-Kongres/" target="_blank" rel="noopener">вхідна та підсумкова діагностика</a><a href="https://a64151368-dot.github.io/Catch-Up/" target="_blank" rel="noopener">Catch-Up: 53,3 → 71,7 % (18 учнів)</a></div></li><li style="--c:#2A9473;--cs:#DFF4EC"><div class="mh"><svg class="mi" viewBox="-6 -8 82 90" aria-hidden="true"><use href="#ic-phone"/></svg><b>2 · Персональний маршрут</b></div><div class="ml"><a href="https://a64151368-dot.github.io/My-sites/" target="_blank" rel="noopener">сайти-навігатори</a><a href="https://a64151368-dot.github.io/Publication/" target="_blank" rel="noopener">маршрутні листи</a><a href="https://a64151368-dot.github.io/Test/" target="_blank" rel="noopener">тренажери</a><a href="https://a64151368-dot.github.io/Lab-7/" target="_blank" rel="noopener">віртуальні лабораторії</a><a href="https://www.thinglink.com/scene/2124628636660138470" target="_blank" rel="noopener">мій освітній простір</a></div></li><li style="--c:#E2506B;--cs:#FFE1E7"><div class="mh"><svg class="mi" viewBox="-6 -8 82 90" aria-hidden="true"><use href="#ic-pencil"/></svg><b>3 · Тьюторський супровід</b></div><div class="ml"><a href="https://a64151368-dot.github.io/Catch-Up/" target="_blank" rel="noopener">технологія Catch-Up і відеоурок</a><a href="https://a64151368-dot.github.io/Metodic/curipod.html" target="_blank" rel="noopener">Curipod: відгук кожному</a><a href="https://a64151368-dot.github.io/IV-congres-T/" target="_blank" rel="noopener">п’ять рішень на уроці</a></div></li><li style="--c:#7656C4;--cs:#ECE6FB"><div class="mh"><svg class="mi" viewBox="-6 -8 82 90" aria-hidden="true"><use href="#ic-cup"/></svg><b>4 · Ціль і рефлексія</b></div><div class="ml"><a href="https://a64151368-dot.github.io/IV-congres-T/#mxd4ev" target="_blank" rel="noopener">«Як минув мій тиждень?»</a><a href="https://a64151368-dot.github.io/25-Congres/#s03" target="_blank" rel="noopener">олімпіади: мій поступ</a><a href="https://a64151368-dot.github.io/Presentation/" target="_blank" rel="noopener">учень як автор</a></div></li><li style="--c:#C2508A;--cs:#FBE6F1"><div class="mh"><svg class="mi" viewBox="-6 -8 82 90" aria-hidden="true"><use href="#ic-house"/></svg><small>педагогічна умова</small><b>Психологічна безпека</b></div><div class="ml"><a href="https://a64151368-dot.github.io/Sila-st/" target="_blank" rel="noopener">8 практик стійкості</a><a href="https://a64151368-dot.github.io/IV-congres-T/gaid-uchnia-smarti.html" target="_blank" rel="noopener">«Гайд учня зі Смарті»</a><a href="https://a64151368-dot.github.io/IV-congres-T/#s05" target="_blank" rel="noopener">клас і родини</a></div></li><li style="--c:#E07A1F;--cs:#FFE9D3"><div class="mh"><svg class="mi" viewBox="-6 -8 82 90" aria-hidden="true"><use href="#ic-gift"/></svg><small>для колег і закладу</small><b>Поширення досвіду</b></div><div class="ml"><a href="https://a64151368-dot.github.io/Prof-and-obmin/#evidence" target="_blank" rel="noopener">виступи та методичні заходи</a><a href="https://a64151368-dot.github.io/Obmin-dosvid/" target="_blank" rel="noopener">обмін досвідом</a><a href="https://a64151368-dot.github.io/Prof-spilnota/" target="_blank" rel="noopener">професійні спільноти</a><a href="https://a64151368-dot.github.io/Publication/" target="_blank" rel="noopener">публікації й напрацювання</a></div></li></ul>
 </div>
 </section>
+
+  <section class="logic" aria-label="Логіка моделі">
+    <h3 class="sub3">Як працює модель</h3>
+    <div class="lg">
+      <div class="lg-cycle"><span class="lg-t">Цикл для кожного учня</span>
+        <ol><li style="--c:var(--c1)">Діагностика</li><li style="--c:var(--c2)">Персональний маршрут</li><li style="--c:#E2506B">Тьюторський супровід</li><li style="--c:var(--c5)">Ціль і рефлексія</li></ol>
+        <p>Після рефлексії — нова діагностика: цикл повторюється з кожною наступною темою.</p></div>
+      <div class="lg-side"><span class="lg-t" style="color:var(--c4)">Педагогічна умова</span><b>Психологічна безпека та підтримка</b><p>Не окремий етап, а тло всього циклу: без неї учень не готовий навчатися.</p></div>
+      <div class="lg-side"><span class="lg-t" style="color:#E07A1F">Поширення досвіду</span><b>Представлення й апробація напрацювань</b><p>Виходить за межі класу: колеги, заклад, професійні спільноти.</p></div>
+      <div class="lg-res"><span class="lg-t">Результат</span><b>Індивідуальний поступ учня</b></div>
+    </div>
+  </section>
+
+  <section class="dets" aria-label="Гілки моделі детально">
+    <h3 class="sec" style="margin-top:0"><i>3</i>Практична реалізація: мета → що роблю → інструменти → підтвердження</h3>
+
+    <details class="dt" style="--c:var(--c1);--cs:var(--c1s)" open>
+      <summary><i>1</i>Діагностика <small>виявлення освітніх потреб</small></summary>
+      <dl>
+        <dt>Мета</dt><dd>Визначити, які опорні теми потребують додаткової уваги кожного учня, і побачити його поступ.</dd>
+        <dt>Що роблю</dt><dd>Вхідне й вихідне діагностувальне опитування з опорних тем у класах, де викладаю математику й фізику; за результатами формую групи за спільною навчальною потребою.</dd>
+        <dt>Інструменти</dt><dd>Google Форми, Classtime, квізи Kahoot і Wordwall, карта тем «розумію / з підказкою / треба повторити».</dd>
+        <dt>Підтвердження</dt><dd>Тьюторська група 9 кл. (Catch-Up, 2024/2025): 53,3 % → 71,7 % — 18 учнів, які написали обидва тести. <a href="https://a64151368-dot.github.io/Catch-Up/" target="_blank" rel="noopener">Catch-Up ↗</a> <a href="https://a64151368-dot.github.io/1-Kongres/" target="_blank" rel="noopener">Діагностика в класах ↗</a></dd>
+      </dl>
+    </details>
+
+    <details class="dt" style="--c:var(--c2);--cs:var(--c2s)">
+      <summary><i>2</i>Персональний маршрут <small>добір завдань, ресурсів і темпу</small></summary>
+      <dl>
+        <dt>Мета</dt><dd>Кожен учень рухається своїм темпом і обирає спосіб опанування теми.</dd>
+        <dt>Що роблю</dt><dd>Розкладаю тему на кроки маршрутного листа; даю завдання трьох рівнів; одне явище пояснюю трьома способами — побутова ситуація, схема, дослід.</dd>
+        <dt>Інструменти</dt><dd>Сайти-навігатори, маршрутні листи, тренажери Padlet Arcade, віртуальні лабораторії 7 і 10 класів, ШІ для завдань різного рівня.</dd>
+        <dt>Підтвердження</dt><dd>Серія маршрутних листів і публікації; виступ на педраді «Маршрутний лист як інструмент самостійного руху учня» (2024/2025). <a href="https://a64151368-dot.github.io/Publication/" target="_blank" rel="noopener">Публікації ↗</a> <a href="https://a64151368-dot.github.io/My-sites/" target="_blank" rel="noopener">Сайти-навігатори ↗</a></dd>
+      </dl>
+    </details>
+
+    <details class="dt" style="--c:#E2506B;--cs:#FFE1E7">
+      <summary><i>3</i>Тьюторський супровід <small>Catch-Up, зворотний зв’язок, формувальне оцінювання</small></summary>
+      <dl>
+        <dt>Мета</dt><dd>Щоб кожен учень на занятті отримав підтримку й зворотний зв’язок.</dd>
+        <dt>Що роблю</dt><dd>Заняття за структурою Catch-Up: check-in → квіз → робота з навчальною потребою → пауза → закріплення → check-out (6 кроків, 9 прийомів).</dd>
+        <dt>Інструменти</dt><dd>Спільна онлайн-дошка, пояснення в парах, Kahoot, Curipod — відгук ШІ за критеріями кожному учневі.</dd>
+        <dt>Підтвердження</dt><dd>Відеоурок з таймкодами прийомів; апробація Curipod (травень 2026, відео 9:00); тьюторка з математики «Освітнього Супу» (2024–2026). <a href="https://a64151368-dot.github.io/Catch-Up/" target="_blank" rel="noopener">Відеоурок ↗</a> <a href="https://a64151368-dot.github.io/Metodic/curipod.html" target="_blank" rel="noopener">Curipod ↗</a></dd>
+      </dl>
+    </details>
+
+    <details class="dt" style="--c:var(--c5);--cs:var(--c5s)">
+      <summary><i>4</i>Ціль і рефлексія <small>самооцінювання, поступ, наступний крок</small></summary>
+      <dl>
+        <dt>Мета</dt><dd>Учень бачить власний поступ і сам планує наступний крок.</dd>
+        <dt>Що роблю</dt><dd>Особиста ціль «Я зможу…» на початку, check-out і рефлексія наприкінці; мова «ще не»; до олімпіад запрошую всіх учнів.</dd>
+        <dt>Інструменти</dt><dd>Анкета «Як минув мій тиждень?», рефлексія «Мої знання — як вежа», онлайн-олімпіади.</dd>
+        <dt>Підтвердження</dt><dd>Частка участей в онлайн-олімпіадах з результатом 80 % і вище: 21 % → 50 % → 71 % (2024/2025 – осінь 2026). <a href="https://a64151368-dot.github.io/25-Congres/#s03" target="_blank" rel="noopener">Олімпіади ↗</a> <a href="https://a64151368-dot.github.io/IV-congres-T/#mxd4ev" target="_blank" rel="noopener">Відповіді учнів ↗</a></dd>
+      </dl>
+    </details>
+
+    <details class="dt" style="--c:var(--c4);--cs:var(--c4s)">
+      <summary><i>♥</i>Психологічна безпека та підтримка <small>педагогічна умова</small></summary>
+      <dl>
+        <dt>Мета</dt><dd>Створити умови, у яких учень готовий навчатися: під час тривог, відключень і дистанційного навчання.</dd>
+        <dt>Що роблю</dt><dd>Check-in настрою на початку уроку, запасний сценарій на випадок відключень, співпраця з родинами.</dd>
+        <dt>Інструменти</dt><dd>Інтерактивний посібник «8 практик безпеки та стійкості», «Гайд учня зі Смарті».</dd>
+        <dt>Підтвердження</dt><dd>Посібник у відкритому доступі; результати тесту учнів за гайдом. <a href="https://a64151368-dot.github.io/Sila-st/" target="_blank" rel="noopener">8 практик ↗</a> <a href="https://a64151368-dot.github.io/IV-congres-T/" target="_blank" rel="noopener">Гайд і тест ↗</a></dd>
+      </dl>
+    </details>
+
+    <details class="dt" style="--c:#E07A1F;--cs:#FFE9D3">
+      <summary><i>↗</i>Професійне поширення досвіду <small>представлення й апробація напрацювань</small></summary>
+      <dl>
+        <dt>Мета</dt><dd>Зробити напрацювання доступними колегам і закладу.</dd>
+        <dt>Що роблю</dt><dd>Виступи на чотирьох педагогічних радах (2023–2025); спільний формат планування тижня МІФ, за яким 4 учителі МО провели 24 заходи (2025); участь у професійних спільнотах.</dd>
+        <dt>Інструменти</dt><dd>Тексти виступів і презентації у відкритому доступі, методичний хаб, публікації на «Всеосвіті» та «На Урок».</dd>
+        <dt>Підтвердження</dt><dd>Плани роботи ліцею, 15 публікацій, каталог матеріалів для колег за підсумками VI Міжнародного конгресу тьюторингу. <a href="https://a64151368-dot.github.io/Prof-and-obmin/#evidence" target="_blank" rel="noopener">Виступи ↗</a> <a href="https://a64151368-dot.github.io/Prof-spilnota/" target="_blank" rel="noopener">Спільноти ↗</a></dd>
+      </dl>
+    </details>
+  </section>
+
+
+  <section class="blk" aria-labelledby="h-p4">
+    <h3 id="h-p4"><i>4</i>Результативність</h3>
+    <div class="rs">
+      <div class="rs-c"><b>53,3 % → 71,7 %</b><span>тьюторська група 9 кл., вхідний і вихідний тест (2024/2025); 13 із 18 учнів покращили результат</span><a href="https://a64151368-dot.github.io/Catch-Up/#s03" target="_blank" rel="noopener">дані й вибірка ↗</a></div>
+      <div class="rs-c"><b>41,8 % → 0 %</b><span>частка річних оцінювань початкового рівня в класах, де викладаю (2022/2023 → 2025/2026)</span><a href="https://a64151368-dot.github.io/1-Kongres/" target="_blank" rel="noopener">мої класи ↗</a></div>
+      <div class="rs-c"><b>21 % → 71 %</b><span>частка участей в онлайн-олімпіадах з результатом 80 % і вище (2024/2025 → осінь 2026)</span><a href="https://a64151368-dot.github.io/25-Congres/#s03" target="_blank" rel="noopener">олімпіади ↗</a></div>
+      <div class="rs-c"><b>учнівські роботи</b><span>проєкти й дослідження, вікторини та інтерактивні вправи, створені учнями</span><a href="https://a64151368-dot.github.io/Presentation/" target="_blank" rel="noopener">проєкти ↗</a> <a href="https://a64151368-dot.github.io/InTeractive/" target="_blank" rel="noopener">вправи ↗</a></div>
+    </div>
+    <div class="lim"><b>Аналіз обмежень.</b> Рівні навчальних досягнень — це сукупність річних оцінювань різних класів і предметів (67, 98, 130, 110 оцінювань), а не відстеження однієї групи, тому вони показують загальну картину, а не прямий вплив окремого прийому. У 2025/2026 н. р. частка високого й достатнього рівнів знизилася з 57,7 % до 34,5 %: класи перейшли на новий етап навчання. Найбільше — у класі 8-Б, тому він у фокусі: діагностика після переходу (вересень 2025), корекційна робота, повторне вимірювання у вересні 2026 (5 учнів, 66,7 %). Детально — в індивідуальній картці, розділ 5.</div>
+  </section>
+
+  <section class="blk" aria-labelledby="h-p5">
+    <h3 id="h-p5"><i>5</i>Методична цінність: як відтворити модель у своєму класі</h3>
+    <ol class="rp">
+      <li><b>Вхідна діагностика.</b> Перед темою — короткий тест з 5–6 опорних завдань; рахуємо, скільки учнів виконали кожне.</li>
+      <li><b>Маршрут.</b> Учні зі спільною навчальною потребою отримують маршрутний лист і рівневі завдання.</li>
+      <li><b>Тьюторське заняття.</b> Хоча б раз на тиждень — урок за структурою Catch-Up із check-in і check-out.</li>
+      <li><b>Повторний зріз.</b> Той самий формат через кілька тижнів — порівнюємо з вхідним і плануємо наступний крок.</li>
+    </ol>
+    <p class="rp-n">Усе, що для цього потрібно, — у відкритому доступі:</p>
+    <div class="leaves rp-l">
+      <a href="https://a64151368-dot.github.io/Catch-Up/#s05" target="_blank" rel="noopener">Пакет для колег: структура заняття, маршрутні листи, тренажери</a>
+      <a href="https://a64151368-dot.github.io/Catch-Up/#s02" target="_blank" rel="noopener">Відеоурок із коментарем до кожного прийому</a>
+      <a href="https://a64151368-dot.github.io/Sila-st/" target="_blank" rel="noopener">«8 практик безпеки та стійкості»</a>
+      <a href="https://a64151368-dot.github.io/IV-congres-T/gaid-uchnia-smarti.html" target="_blank" rel="noopener">«Гайд учня зі Смарті» і шаблон для педагогів</a>
+      <a href="https://a64151368-dot.github.io/Website-27/#m2-1" target="_blank" rel="noopener">Цифровий інструментарій: 9 напрямів засобів</a>
+    </div>
+  </section>
+
+
+  <section class="climb" aria-label="Шлях системи: від створення до поширення">
+    <h3>Шлях до вершини: <em>від ідеї до досвіду колег</em></h3>
+    <p class="sub">Як розвивалася сама модель — чотири сходинки, як в індивідуальній картці (розділ 6)</p>
+    <div class="steps">
+      <div class="st">
+        <span class="n">Сходинка 1</span><b>Створено</b>
+        <ul><li>2022–2026, у дистанційному навчанні, під тривогами й відключеннями</li><li>4 етапи циклу й педагогічна умова — психологічна безпека</li></ul>
+        <div class="leaves"><a href="https://a64151368-dot.github.io/Website-27/#m2-1" target="_blank" rel="noopener">Цифровий інструментарій: 9 напрямів</a></div>
+      </div>
+      <div class="st">
+        <span class="n">Сходинка 2</span><b>Апробовано</b>
+        <ul><li>тьюторська група 9 кл.: <strong>53,3 → 71,7 %</strong> (18 учнів, 2024/2025)</li><li>початковий рівень у моїх класах: <strong>41,8 % → 0 %</strong> (2022–2026)</li><li>олімпіади, участі з результатом 80 %+: <strong>21 → 71 %</strong></li></ul>
+        <div class="leaves"><a href="https://a64151368-dot.github.io/Catch-Up/" target="_blank" rel="noopener">Catch-Up</a><a href="https://a64151368-dot.github.io/1-Kongres/" target="_blank" rel="noopener">Мої класи</a><a href="https://a64151368-dot.github.io/25-Congres/#s03" target="_blank" rel="noopener">Олімпіади</a></div>
+      </div>
+      <div class="st">
+        <span class="n">Сходинка 3</span><b>Узагальнено</b>
+        <ul><li>опис технології Catch-Up з відеоуроком і методичним коментарем</li><li>«Діагностика освітніх втрат на уроці» — класи за 4 роки</li><li>посібник «8 практик безпеки та стійкості»; 15 публікацій</li></ul>
+        <div class="leaves"><a href="https://a64151368-dot.github.io/Catch-Up/" target="_blank" rel="noopener">Технологія</a><a href="https://a64151368-dot.github.io/Sila-st/" target="_blank" rel="noopener">8 практик</a><a href="https://a64151368-dot.github.io/Publication/" target="_blank" rel="noopener">Публікації</a></div>
+      </div>
+      <div class="st">
+        <span class="flag" aria-hidden="true">🚩</span>
+        <span class="n">Сходинка 4 · вершина</span><b>Поширено</b>
+        <ul><li>виступи на 4 педагогічних радах (2023–2025)</li><li>формат тижня МІФ: 4 учителі МО, 24 заходи (2025)</li><li>матеріали для колег — VI Міжнародний конгрес тьюторингу</li></ul>
+        <div class="leaves"><a href="https://a64151368-dot.github.io/Prof-and-obmin/#evidence" target="_blank" rel="noopener">Виступи й робота з колегами</a><a href="https://a64151368-dot.github.io/Obmin-dosvid/" target="_blank" rel="noopener">Обмін досвідом</a><a href="https://a64151368-dot.github.io/IV-congres-T/" target="_blank" rel="noopener">Конгрес</a></div>
+      </div>
+    </div>
+  </section>
+
+  <p class="foot">Засоби, якими реалізується модель, — у розділі <a href="https://a64151368-dot.github.io/Website-27/#m2-1">«Цифровий інструментарій»</a>. Повний опис системи з датами й документами — в індивідуальній картці педагога, розділи 5 і 6. <a href="https://a64151368-dot.github.io/Website-27/#home">Повернутися на головну</a></p>
 </div>
 
 <script>
