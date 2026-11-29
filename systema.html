@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Авторська методична система · Сіянко А. В.</title>
+<meta name="description" content="Авторська методична система «Персоналізоване навчання математики й фізики для подолання освітніх втрат»: ментальна карта складників і шлях від створення до поширення.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,600&family=Caveat:wght@600;700&family=Nunito:wght@800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#15474a; --text:#33505a; --mute:#6b8289; --line:#d7e6e2;
+  --bg:#f6faf7; --card:#ffffff; --teal:#2f7f72; --teal2:#5fa99a; --sand:#fbf3e4;
+  --c1:#3a76c4; --c1s:#e7f0fb;
+  --c2:#2a9473; --c2s:#e3f5ee;
+  --c3:#d9791f; --c3s:#fdf0e1;
+  --c4:#c2508a; --c4s:#fbe9f2;
+  --c5:#7656c4; --c5s:#efeafb;
+  --r:22px; --sh:0 18px 40px -26px rgba(21,71,74,.45);
+  --hand:"Caveat","Comic Sans MS","Segoe Print",cursive; --round:"Nunito","Comfortaa",system-ui,sans-serif;
+  --serif:"Playfair Display",Georgia,serif; --sans:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:500 16px/1.55 var(--sans);color:var(--text);
+  background:radial-gradient(900px 600px at 0% 0%,#fde9cf 0%,transparent 60%),radial-gradient(900px 700px at 100% 30%,#dcefe9 0%,transparent 60%),radial-gradient(800px 600px at 30% 100%,#e8e5f6 0%,transparent 60%),var(--bg);min-height:100vh}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:18px clamp(14px,3vw,32px) 48px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:99px;background:rgba(255,255,255,.9);box-shadow:var(--sh);text-decoration:none;font-weight:800;font-size:14px;color:var(--ink)}
+.back:hover{background:#fff}
+.crumb{font-size:13px;color:var(--mute);font-weight:700}
+header.hd{text-align:center;margin:18px auto 8px;max-width:900px}
+.kick{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);background:#e3f2ee;padding:5px 12px;border-radius:99px}
+h1{font:700 clamp(26px,3.6vw,42px)/1.15 var(--serif);color:var(--ink);margin:12px 0 8px}
+h1 em{font-style:italic;font-weight:600;color:var(--teal)}
+.prob{margin:0 auto;max-width:760px;font-size:15.5px;color:var(--text)}
+.prob b{color:var(--ink)}
+.hint{margin:10px 0 0;font-size:13.5px;color:var(--mute)}
+
+/* ── шлях до вершини ── */
+.climb{margin-top:34px}
+.climb h3{font:700 clamp(22px,2.6vw,30px)/1.2 var(--serif);color:var(--ink);text-align:center;margin:0 0 4px}
+.climb h3 em{font-style:italic;font-weight:600;color:var(--teal)}
+.climb .sub{text-align:center;color:var(--mute);font-size:14px;margin:0 0 16px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end;position:relative}
+.st{position:relative;border-radius:var(--r) var(--r) 8px 8px;padding:16px 16px 14px;background:#fff;box-shadow:var(--sh);display:grid;gap:8px;align-content:start}
+.st::before{content:"";position:absolute;left:0;right:0;bottom:0;height:7px;border-radius:0 0 8px 8px;background:var(--teal2);opacity:.85}
+.st:nth-child(1){min-height:220px}.st:nth-child(2){min-height:270px}.st:nth-child(3){min-height:320px}.st:nth-child(4){min-height:370px;background:linear-gradient(160deg,#ffffff 0%,#eaf6f2 100%)}
+.st .n{font:800 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+.st b{font:700 21px/1.2 var(--serif);color:var(--ink)}
+.st ul{margin:0;padding:0 0 0 18px;font-size:14px;line-height:1.45}
+.st li{margin:2px 0}
+.st li strong{color:var(--ink)}
+.st .leaves a{font-size:12.5px;padding:6px 10px;--c:var(--teal);--cs:#e3f2ee}
+.flag{position:absolute;right:16px;top:-26px;font-size:30px;line-height:1}
+.foot{margin-top:26px;text-align:center;font-size:13.5px;color:var(--mute)}
+.foot a{color:var(--teal);font-weight:800}
+
+@media (max-width:920px){
+  .steps{grid-template-columns:1fr 1fr}
+  .st:nth-child(n){min-height:0}
+}
+@media (max-width:560px){
+  .steps{grid-template-columns:1fr}
+}
+
+.mm{margin:20px 0 6px}
+.mm-wrap{position:relative;padding:18px 12px 12px;border-radius:32px;background:#FFFDF8;box-shadow:var(--sh);background-image:radial-gradient(circle at 1px 1px,rgba(150,90,40,.12) 1px,transparent 0);background-size:22px 22px}
+.mm-hint{margin:0 0 0 14px;font-family:var(--hand);font-size:22px;font-weight:700;color:#7D6A5E}
+.mm-svg{display:block;width:100%;height:auto;overflow:visible}
+.mm-node .mm-br{fill:#B9865A;transition:fill .25s}
+.mm-node:hover .mm-br,.mm-node:focus-within .mm-br{fill:var(--c)}
+.mm-ul{fill:none;stroke:#8A6242;stroke-width:2;stroke-linecap:round;transition:stroke .25s}
+.mm-ul-t{stroke-width:3.2}
+.mm-node:hover .mm-ul-t,.mm-node:focus-within .mm-ul-t{stroke:var(--c)}
+.mm-t{font-family:var(--hand);font-weight:700;font-size:40px;fill:var(--c);paint-order:stroke;stroke:#FFFDF8;stroke-width:5px;stroke-linejoin:round}
+.mm-num{font-size:30px;fill:#fff;stroke:var(--c);stroke-width:13px}
+.mm-s{font-family:var(--hand);font-weight:700;font-size:25px;fill:#36261E;paint-order:stroke;stroke:#FFFDF8;stroke-width:4px;stroke-linejoin:round;transition:fill .2s}
+.mm-leaf{cursor:pointer;outline:none}
+.mm-leaf .mm-hit{fill:transparent;transition:fill .2s}
+.mm-leaf:hover .mm-hit,.mm-leaf:focus-visible .mm-hit{fill:var(--cs)}
+.mm-leaf:hover .mm-s,.mm-leaf:focus-visible .mm-s{fill:var(--c)}
+.mm-leaf:hover .mm-ul,.mm-leaf:focus-visible .mm-ul{stroke:var(--c);stroke-width:3}
+.mm-leaf:focus-visible .mm-hit{stroke:var(--c);stroke-width:2.5;stroke-dasharray:7 5}
+.mm-ic{transition:transform .35s cubic-bezier(.3,1.6,.5,1);transform-box:fill-box;transform-origin:center}
+.mm-node:hover .mm-ic{transform:rotate(-8deg) scale(1.12)}
+.mm.play .mm-in{animation:mmIn .7s cubic-bezier(.3,1.3,.5,1) both;animation-delay:var(--d)}
+@keyframes mmIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.mm-c,.mm-c3d{font-family:var(--round);font-weight:900;font-size:40px;letter-spacing:-.01em}
+.mm-c2{font-size:38px}
+.mm-zone{font-family:var(--hand);font-weight:700;font-size:28px;fill:#4E8A22}
+.mm-k{font-family:var(--hand);font-weight:700;font-size:25px;fill:var(--c);letter-spacing:.02em}
+.mm-mob small{display:block;font:700 13px/1.2 var(--sans);text-transform:uppercase;letter-spacing:.08em;color:var(--c)}
+.mm-mobc i.z{color:#4E8A22;margin:0 0 4px}
+.mm-c{fill:#FF8A3D;stroke:#36261E;stroke-width:2.6px;paint-order:stroke;stroke-linejoin:round}
+.mm-c3d{fill:#A8451F;stroke:#36261E;stroke-width:2.6px;stroke-linejoin:round}
+.mm-plate{font-family:var(--hand);font-weight:700;font-size:27px;fill:#36261E}
+.mm-sprout{transform-box:fill-box;transform-origin:50% 100%;animation:sway 4s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.mm-mob,.mm-mobc{display:none}
+@media (max-width:860px){
+ .mm-svg{display:none}
+ .mm-hint{font-size:19px;margin:0 0 8px}
+ .mm-mobc{display:grid;justify-items:center;text-align:center;margin:4px auto 14px;padding:14px 18px 12px;border-radius:50%/40%;background:#F6C987;border:2.6px solid #36261E;max-width:300px}
+ .mm-mobc span,.mm-mobc b{font-family:var(--round);font-weight:900;line-height:1.05;color:#FF8A3D;-webkit-text-stroke:1.2px #36261E;text-shadow:3px 3px 0 #A8451F}
+ .mm-mobc span{font-size:26px}.mm-mobc b{font-size:22px}
+ .mm-mobc i{font-style:normal;font-family:var(--hand);font-weight:700;font-size:20px;color:#36261E;margin-top:6px}
+ .mm-mob{display:grid;gap:10px;list-style:none;margin:0;padding:0}
+ .mm-mob li{padding:10px 12px 12px;border-radius:18px;background:#fff;border:2px solid var(--cs)}
+ .mm-mob .mh{display:flex;align-items:center;gap:8px}
+ .mm-mob .mi{width:40px;height:44px;flex:none}
+ .mm-mob b{font-family:var(--hand);font-weight:700;font-size:27px;line-height:1;color:var(--c);border-bottom:2.6px solid var(--c);padding-bottom:3px}
+ .mm-mob .ml{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+ .mm-mob .ml a{font-family:var(--hand);font-weight:700;font-size:21px;line-height:1.1;color:#36261E;text-decoration:none;padding:5px 11px;border-radius:99px;background:var(--cs)}
+ .mm-mob .ml a::after{content:" ↗";color:var(--c)}
+}
+@media (prefers-reduced-motion:reduce){.mm-sprout{animation:none}.mm.play .mm-in{animation:none}}
+.sub2{margin:-2px 0 8px;font-weight:800;color:var(--teal);letter-spacing:.04em}
+.chain{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 8px;margin:0 auto 10px;font-size:14px;color:var(--mute);font-weight:800}
+.chain span{padding:5px 12px;border-radius:99px;background:#fff;color:var(--ink);box-shadow:0 6px 16px -12px rgba(21,71,74,.5)}
+.chain b{padding:5px 14px;border-radius:99px;background:var(--teal);color:#fff}
+.logic{margin-top:26px}
+.logic h3,.dets h3{font:700 clamp(21px,2.4vw,28px)/1.2 var(--serif);color:var(--ink);text-align:center;margin:0 0 14px}
+.lg{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:12px;grid-template-areas:"c s1 s2" "r r r"}
+.lg>div{background:#fff;border-radius:var(--r);padding:14px 16px;box-shadow:var(--sh)}
+.lg-cycle{grid-area:c}.lg-side:nth-of-type(2){grid-area:s1}.lg-side:nth-of-type(3){grid-area:s2}
+.lg-t{display:block;font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin-bottom:6px}
+.lg b{font:700 17px/1.3 var(--serif);color:var(--ink)}
+.lg p{margin:6px 0 0;font-size:14px}
+.lg ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;counter-reset:s}
+.lg ol li{counter-increment:s;display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 7px;border-radius:99px;background:#fff;border:2px solid var(--c);font-weight:800;font-size:14px;color:var(--ink)}
+.lg ol li::before{content:counter(s);width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff;font-size:13px}
+.lg ol li:not(:last-child)::after{content:"→";margin-left:4px;color:var(--mute)}
+.lg-res{grid-area:r;text-align:center;background:linear-gradient(120deg,#2f7f72,#5fa99a)!important;color:#fff}
+.lg-res .lg-t{color:#dff3ee}.lg-res b{color:#fff;font-size:22px}
+.dets{margin-top:26px}
+.dt{background:#fff;border-radius:18px;box-shadow:var(--sh);margin:0 0 10px;border-left:6px solid var(--c);overflow:hidden}
+.dt summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:13px 16px;font-weight:800;font-size:17px;color:var(--ink)}
+.dt summary::-webkit-details-marker{display:none}
+.dt summary::after{content:"+";margin-left:auto;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--cs);color:var(--c);font-weight:900}
+.dt[open] summary::after{content:"–"}
+.dt summary i{font-style:normal;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff;font-size:15px}
+.dt summary small{font-weight:700;font-size:13.5px;color:var(--mute)}
+.dt dl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 14px;margin:0;padding:4px 18px 16px}
+.dt dt{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--c);padding-top:3px}
+.dt dd{margin:0;font-size:15px}
+.dt dd a{display:inline-block;margin:4px 6px 0 0;padding:3px 10px;border-radius:99px;background:var(--cs);color:var(--ink);font-weight:800;font-size:13px;text-decoration:none}
+.dt dd a:hover{background:var(--c);color:#fff}
+@media (max-width:760px){.lg{grid-template-columns:1fr;grid-template-areas:"c" "s1" "s2" "r"}.dt dl{grid-template-columns:1fr;gap:2px}.dt dt{padding-top:8px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<section class="mm" aria-label="Ментальна карта методичної системи">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ic-phone" viewBox="-6 -8 82 90"><rect x="18" y="4" width="34" height="62" rx="7" fill="#DDF0FB" stroke="#36261E" stroke-width="2.6"/><rect x="23" y="12" width="24" height="40" rx="3" fill="#fff" stroke="#36261E" stroke-width="2"/><circle cx="35" cy="59" r="2.6" fill="#36261E"/><path d="M28 24h14M28 31h14M28 38h9" stroke="#3E9FD6" stroke-width="2.4" stroke-linecap="round"/></symbol><symbol id="ic-cal" viewBox="-6 -8 82 90"><rect x="6" y="14" width="58" height="52" rx="6" fill="#FFF0C4" stroke="#36261E" stroke-width="2.6"/><path d="M6 30h58" stroke="#36261E" stroke-width="2.6"/><rect x="6" y="14" width="58" height="16" rx="6" fill="#FF8A3D" stroke="#36261E" stroke-width="2.6"/><path d="M20 8v12M50 8v12" stroke="#36261E" stroke-width="3" stroke-linecap="round"/><text x="35" y="58" text-anchor="middle" font-family="Nunito,system-ui,sans-serif" font-weight="900" font-size="22" fill="#36261E">23</text></symbol><symbol id="ic-bulb" viewBox="-6 -8 82 90"><path d="M35 8c-14 0-24 10-24 23 0 9 5 14 9 19 3 3 4 6 4 9h22c0-3 1-6 4-9 4-5 9-10 9-19 0-13-10-23-24-23z" fill="#FFC23D" stroke="#36261E" stroke-width="2.6"/><path d="M25 64h20M27 70h16" stroke="#36261E" stroke-width="2.6" stroke-linecap="round"/><path d="M29 50c0-8 2-14 6-18 4 4 6 10 6 18" fill="none" stroke="#36261E" stroke-width="2" stroke-linecap="round"/><path d="M4 22l-5-3M66 22l5-3M35 0v-5M10 6l-4-4M60 6l4-4" stroke="#36261E" stroke-width="2.4" stroke-linecap="round"/></symbol><symbol id="ic-pencil" viewBox="-6 -8 82 90"><g transform="rotate(-38 35 40)"><rect x="24" y="0" width="22" height="58" rx="3" fill="#FFC23D" stroke="#36261E" stroke-width="2.6"/><rect x="24" y="0" width="22" height="10" rx="3" fill="#E2506B" stroke="#36261E" stroke-width="2.6"/><path d="M24 58l11 18 11-18z" fill="#FBEBD3" stroke="#36261E" stroke-width="2.6" stroke-linejoin="round"/><path d="M31 70l4 6 4-6z" fill="#36261E"/><path d="M35 12v44" stroke="#36261E" stroke-width="1.6" opacity=".5"/></g></symbol><symbol id="ic-cup" viewBox="-6 -8 82 90"><path d="M18 8h34v18c0 12-8 20-17 20S18 38 18 26z" fill="#FFC23D" stroke="#36261E" stroke-width="2.6"/><path d="M18 14H8c0 10 5 15 11 16M52 14h10c0 10-5 15-11 16" fill="none" stroke="#36261E" stroke-width="2.6"/><path d="M35 46v10M24 66h22l-3-10H27z" fill="#E0652A" stroke="#36261E" stroke-width="2.6" stroke-linejoin="round"/><path d="M35 16l2.6 5.4 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z" fill="#fff" stroke="#36261E" stroke-width="1.6"/></symbol><symbol id="ic-house" viewBox="-6 -8 82 90"><path d="M8 34L35 10l27 24" fill="none" stroke="#36261E" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 30v36h42V30" fill="#E6F4D6" stroke="#36261E" stroke-width="2.6"/><path d="M35 58c-9-6-13-10-13-15 0-4 3-7 6.5-7 3 0 5 2 6.5 4 1.5-2 3.5-4 6.5-4 3.5 0 6.5 3 6.5 7 0 5-4 9-13 15z" fill="#E2506B" stroke="#36261E" stroke-width="2.2"/><rect x="46" y="12" width="8" height="12" fill="#FF8A3D" stroke="#36261E" stroke-width="2.2"/></symbol><symbol id="ic-gift" viewBox="-6 -8 82 90"><rect x="8" y="30" width="54" height="38" rx="3" fill="#FFE1E7" stroke="#36261E" stroke-width="2.6"/><rect x="4" y="20" width="62" height="12" rx="3" fill="#FFD3DD" stroke="#36261E" stroke-width="2.6"/><path d="M35 20v48" stroke="#E2506B" stroke-width="7"/><path d="M35 20c-6-12-20-14-20-6 0 5 10 6 20 6zM35 20c6-12 20-14 20-6 0 5-10 6-20 6z" fill="#E2506B" stroke="#36261E" stroke-width="2.2"/></symbol></svg>
+<div class="mm-wrap">
+<p class="mm-hint">Кожна гілка: мета → що роблю → інструменти → підтвердження</p>
+<svg class="mm-svg" viewBox="0 0 1300 820" role="group" aria-label="Ментальна карта методичної системи: у центрі зона зростання учня, шість гілок ведуть до доказів на сайтах"><defs><filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter><path id="plate-arc" d="M452,500 Q650,556 848,500"/></defs><g class="mm-node" style="--c:#3A76C4;--cs:#E3EEFB;--d:0.15s" aria-label="Етап 1: Діагностика"><g class="mm-in">
+<path class="mm-br" d="M534.4,348.9 L533.0,341.9 L531.5,335.0 L529.9,328.2 L528.2,321.5 L526.5,314.9 L524.7,308.4 L522.8,302.0 L520.9,295.7 L518.9,289.5 L516.8,283.4 L514.6,277.5 L512.4,271.6 L510.1,265.8 L507.7,260.2 L505.2,254.6 L502.7,249.2 L500.1,243.8 L497.4,238.6 L494.7,233.5 L491.8,228.4 L488.9,223.5 L486.0,218.7 L483.0,214.0 L479.8,209.4 L476.7,204.9 L473.4,200.5 L470.1,196.2 L466.7,192.0 L463.3,187.9 L459.7,184.0 L456.1,180.1 L452.5,176.3 L448.7,172.7 L444.9,169.1 L441.0,165.7 L437.1,162.4 L433.1,159.1 L429.0,156.0 L424.9,153.0 L420.6,150.1 L419.4,151.9 L423.4,155.0 L427.3,158.2 L431.2,161.5 L434.9,164.8 L438.6,168.3 L442.3,171.9 L445.8,175.6 L449.3,179.3 L452.7,183.2 L456.0,187.2 L459.3,191.2 L462.4,195.4 L465.5,199.6 L468.6,204.0 L471.5,208.4 L474.4,212.9 L477.2,217.6 L479.9,222.3 L482.6,227.1 L485.2,232.1 L487.7,237.1 L490.1,242.2 L492.5,247.4 L494.8,252.7 L497.0,258.1 L499.1,263.7 L501.2,269.3 L503.2,275.0 L505.1,280.8 L507.0,286.7 L508.8,292.7 L510.5,298.8 L512.1,305.0 L513.7,311.3 L515.2,317.7 L516.6,324.2 L518.0,330.8 L519.3,337.5 L520.5,344.2 L521.6,351.1Z" filter="url(#rough)"/>
+<path class="mm-ul mm-ul-t" d="M420.0,151.0 Q407.2,152.0 394.5,151.0 Q381.7,153.2 368.9,152.2 Q356.1,152.0 343.4,151.0 Q330.6,153.2 317.8,152.2 Q305.1,152.0 292.3,151.0 Q279.5,153.2 266.7,152.2 Q254.0,152.0 241.2,151.0"/>
+<text class="mm-t" x="412" y="141" text-anchor="end"><tspan class="mm-num">1</tspan><tspan dx="10">Діагностика</tspan></text>
+<a class="mm-leaf" href="https://a64151368-dot.github.io/1-Kongres/" target="_blank" rel="noopener"><rect class="mm-hit" x="84" y="161" width="328" height="32" rx="10"/><path class="mm-ul" d="M406.0,190.0 Q393.8,191.0 381.7,190.0 Q369.5,192.2 357.4,191.2 Q345.2,191.0 333.1,190.0 Q320.9,192.2 308.8,191.2 Q296.6,191.0 284.5,190.0 Q272.3,192.2 260.2,191.2 Q248.0,191.0 235.8,190.0 Q223.7,192.2 211.5,191.2 Q199.4,191.0 187.2,190.0 Q175.1,192.2 162.9,191.2 Q150.8,191.0 138.6,190.0 Q126.5,192.2 114.3,191.2 Q102.2,191.0 90.0,190.0"/><text class="mm-s" x="400" y="186" text-anchor="end">вхідна та підсумкова діагностика</text></a>
+<a class="mm-leaf" href="https://a64151368-dot.github.io/Catch-Up/" target="_blank" rel="noopener"><rect class="mm-hit" x="43" y="194" width="347" height="32" rx="10"/><path class="mm-ul" d="M384.0,223.0 Q372.0,224.0 360.1,223.0 Q348.1,225.2 336.1,224.2 Q324.2,224.0 312.2,223.0 Q300.2,225.2 288.3,224.2 Q276.3,224.0 264.4,223.0 Q252.4,225.2 240.4,224.2 Q228.5,224.0 216.5,223.0 Q204.5,225.2 192.6,224.2 Q180.6,224.0 168.6,223.0 Q156.7,225.2 144.7,224.2 Q132.8,224.0 120.8,223.0 Q108.8,225.2 96.9,224.2 Q84.9,224.0 72.9,223.0 Q61.0,225.2 49.0,224.2"/><text class="mm-s" x="378" y="219" text-anchor="end">Catch-Up: 53,3 → 71,7 % (18 учнів)</text></a>
+<use class="mm-ic" href="#ic-bulb" x="440" y="26" width="74" height="80"/>
+</g></g>
+<g class="mm-node" style="--c:#2A9473;--cs:#DFF4EC;--d:0.27s" aria-label="Етап 2: Персональний маршрут"><g class="mm-in">
+<path class="mm-br" d="M778.4,351.1 L779.5,344.2 L780.7,337.4 L781.9,330.7 L783.2,324.1 L784.6,317.6 L785.9,311.2 L787.4,304.8 L788.8,298.6 L790.4,292.5 L791.9,286.5 L793.6,280.6 L795.2,274.8 L797.0,269.1 L798.8,263.4 L800.6,257.9 L802.5,252.5 L804.4,247.2 L806.4,242.0 L808.4,236.8 L810.5,231.8 L812.6,226.9 L814.8,222.1 L817.0,217.3 L819.3,212.7 L821.6,208.2 L824.0,203.7 L826.4,199.4 L828.9,195.2 L831.4,191.0 L834.0,187.0 L836.6,183.0 L839.3,179.2 L842.1,175.4 L844.9,171.7 L847.7,168.2 L850.6,164.7 L853.6,161.3 L856.6,158.1 L859.6,154.9 L862.7,151.8 L861.3,150.2 L857.9,153.1 L854.6,156.1 L851.4,159.3 L848.2,162.5 L845.0,165.9 L841.9,169.3 L838.9,172.9 L835.9,176.5 L832.9,180.3 L830.0,184.2 L827.1,188.1 L824.3,192.2 L821.5,196.4 L818.8,200.7 L816.1,205.1 L813.5,209.6 L811.0,214.2 L808.4,218.9 L806.0,223.8 L803.5,228.7 L801.2,233.7 L798.8,238.8 L796.6,244.1 L794.3,249.4 L792.2,254.9 L790.0,260.4 L788.0,266.1 L786.0,271.8 L784.0,277.7 L782.1,283.6 L780.2,289.7 L778.4,295.8 L776.6,302.1 L774.9,308.5 L773.2,315.0 L771.6,321.5 L770.0,328.2 L768.5,335.0 L767.0,341.9 L765.6,348.9Z" filter="url(#rough)"/>
+<path class="mm-ul mm-ul-t" d="M862.0,151.0 Q874.0,152.0 886.0,151.0 Q898.0,153.2 910.0,152.2 Q922.0,152.0 934.0,151.0 Q946.0,153.2 958.0,152.2 Q970.0,152.0 982.0,151.0 Q994.0,153.2 1006.0,152.2 Q1018.0,152.0 1030.0,151.0 Q1042.0,153.2 1054.0,152.2 Q1066.0,152.0 1078.0,151.0 Q1090.0,153.2 1102.0,152.2 Q1114.0,152.0 1126.0,151.0 Q1138.0,153.2 1150.0,152.2 Q1162.0,152.0 1174.0,151.0"/>
+<text class="mm-t" x="870" y="141" text-anchor="start"><tspan class="mm-num">2</tspan><tspan dx="10">Персональний маршрут</tspan></text>
+<a class="mm-leaf" href="https://a64151368-dot.github.io/My-sites/" target="_blank" rel="noopener"><rect class="mm-hit" x="870" y="161" width="176" height="32" rx="10"/><path class="mm-ul" d="M876.0,190.0 Q887.7,191.0 899.4,190.0 Q911.1,192.2 922.9,191.2 Q934.6,191.0 946.3,190.0 Q958.0,192.2 969.7,191.2 Q981.4,191.0 993.1,190.0 Q1004.9,192.2 1016.6,191.2 Q1028.3,191.0 1040.0,190.0"/><text class="mm-s" x="882" y="186" text-anchor="start">сайти-навігатори</text></a>
+<a class="mm-leaf" href="https://a64151368-dot.github.io/Publication/" target="_blank" rel="noopener"><rect class="mm-hit" x="892" y="194" width="166" height="32" rx="10"/><path class="mm-ul" d="M898.0,223.0 Q910.9,224.0 923.8,223.0 Q936.6,225.2 949.5,224.2 Q962.4,224.0 975.2,223.0 Q988.1,225.2 1001.0,224.2 Q1013.9,224.0 1026.8,223.0 Q1039.6,225.2 1052.5,224.2"/><text class="mm-s" x="904" y="219" text-anchor="start">маршрутні листи</text></a>
+<a class="mm-leaf" href="https://a64151368-dot.github.io/Test/" target="_blank" rel="noopener"><rect class="mm-hit" x="902" y="227" width="110" height="32" rx="10"/><path class="mm-ul" d="M908.0,256.0 Q920.2,257.0 932.4,256.0 Q944.6,258.2 956.8,257.2 Q968.9,257.0 981.1,256.0 Q993.3,258.2 1005.5,257.2"/><text class="mm-s" x="914" y="252" text-anchor="start">тренажери</text></a>
+<a class="mm-leaf" href="https://a64151368-dot.github.io/Lab-7/" target="_blank" rel="noopener"><rect class="mm-hit" x="916" y="260" width="233" height="32" rx="10"/><path class="mm-ul" d="M922.0,289.0 Q934.3,290.0 946.6,289.0 Q958.8,291.2 971.1,290.2 Q983.4,290.0 995.7,289.0 Q1007.9,291.2 1020.2,290.2 Q1032.5,290.0 1044.8,289.0 Q1057.1,291.2 1069.3,290.2 Q1081.6,290.0 1093.9,289.0 Q1106.2,291.2 1118.4,290.2 Q1130.7,290.0 1143.0,289.0"/><text class="mm-s" x="928" y="285" text-anchor="start">віртуальні лабораторії</text></a>
+<a class="mm-leaf" href="https://www.thinglink.com/scene/2124628636660138470" target="_blank" rel="noopener"><rect class="mm-hit" x="934" y="293" width="214" height="32" rx="10"/><path class="mm-ul" d="M940.0,322.0 Q952.6,323.0 965.2,322.0 Q977.9,324.2 990.5,323.2 Q1003.1,323.0 1015.8,322.0 Q1028.4,324.2 1041.0,323.2 Q1053.6,323.0 1066.2,322.0 Q1078.9,324.2 1091.5,323.2 Q1104.1,323.0 1116.8,322.0 Q1129.4,324.2 1142.0,323.2"/><text class="mm-s" x="946" y="318" text-anchor="start">мій освітній простір</text></a>
+<use class="mm-ic" href="#ic-phone" x="790" y="26" width="74" height="80"/>
+</g></g>
+<g class="mm-node" style="--c:#E2506B;--cs:#FFE1E7;--d:0.39s" aria-label="Етап 3: Тьюторський супровід"><g class="mm-in">
+<path class="mm-br" d="M850.5,434.7 L851.5,433.5 L852.6,432.4 L853.7,431.3 L854.8,430.3 L855.9,429.3 L856.9,428.3 L858.0,427.4 L859.1,426.5 L860.2,425.7 L861.3,424.9 L862.3,424.2 L863.4,423.5 L864.5,422.9 L865.6,422.2 L866.7,421.7 L867.8,421.2 L868.9,420.7 L869.9,420.2 L871.1,419.8 L872.2,419.5 L873.3,419.2 L874.4,418.9 L875.5,418.7 L876.7,418.5 L877.8,418.4 L879.0,418.3 L880.2,418.2 L881.4,418.2 L882.5,418.2 L883.8,418.3 L885.0,418.5 L886.2,418.7 L887.5,418.9 L888.7,419.2 L890.0,419.5 L891.2,419.9 L892.5,420.3 L893.8,420.8 L895.1,421.4 L896.4,421.9 L897.6,420.1 L896.3,419.2 L895.1,418.4 L893.8,417.6 L892.6,416.9 L891.3,416.2 L890.0,415.6 L888.7,415.0 L887.4,414.5 L886.1,414.0 L884.7,413.5 L883.4,413.1 L882.0,412.8 L880.7,412.5 L879.3,412.3 L877.9,412.1 L876.5,412.0 L875.1,411.9 L873.7,411.9 L872.3,411.9 L870.8,412.0 L869.4,412.2 L868.0,412.4 L866.5,412.6 L865.0,412.9 L863.6,413.3 L862.1,413.7 L860.6,414.2 L859.2,414.7 L857.7,415.3 L856.2,415.9 L854.8,416.6 L853.3,417.4 L851.8,418.2 L850.4,419.0 L848.9,419.9 L847.4,420.9 L845.9,421.9 L844.5,423.0 L843.0,424.1 L841.5,425.3Z" filter="url(#rough)"/>
+<path class="mm-ul mm-ul-t" d="M897.0,421.0 Q909.0,422.0 921.0,421.0 Q933.0,423.2 945.0,422.2 Q957.0,422.0 969.0,421.0 Q981.0,423.2 993.0,422.2 Q1005.0,422.0 1017.0,421.0 Q1029.0,423.2 1041.0,422.2 Q1053.0,422.0 1065.0,421.0 Q1077.0,423.2 1089.0,422.2 Q1101.0,422.0 1113.0,421.0 Q1125.0,423.2 1137.0,422.2 Q1149.0,422.0 1161.0,421.0 Q1173.0,423.2 1185.0,422.2 Q1197.0,422.0 1209.0,421.0"/>
+<text class="mm-t" x="905" y="411" text-anchor="start"><tspan class="mm-num">3</tspan><tspan dx="10">Тьюторський супровід</tspan></text>
+<a class="mm-leaf" href="https://a64151368-dot.github.io/Catch-Up/" target="_blank" rel="noopener"><rect class="mm-hit" x="905" y="431" width="318" height="32" rx="10"/><path class="mm-ul" d="M911.0,460.0 Q922.8,461.0 934.6,460.0 Q946.4,462.2 958.2,461.2 Q969.9,461.0 981.7,460.0 Q993.5,462.2 1005.3,461.2 Q1017.1,461.0 1028.9,460.0 Q1040.7,462.2 1052.5,461.2 Q1064.2,461.0 1076.0,460.0 Q1087.8,462.2 1099.6,461.2 Q1111.4,461.0 1123.2,460.0 Q1135.0,462.2 1146.8,461.2 Q1158.6,461.0 1170.3,460.0 Q1182.1,462.2 1193.9,461.2 Q1205.7,461.0 1217.5,460.0"/><text class="mm-s" x="917" y="456" text-anchor="start">технологія Catch-Up і відеоурок</text></a>
+<a class="mm-leaf" href="https://a64151368-dot.github.io/Metodic/curipod.html" target="_blank" rel="noopener"><rect class="mm-hit" x="927" y="464" width="242" height="32" rx="10"/><path class="mm-ul" d="M933.0,493.0 Q944.5,494.0 956.0,493.0 Q967.6,495.2 979.1,494.2 Q990.6,494.0 1002.1,493.0 Q1013.7,495.2 1025.2,494.2 Q1036.7,494.0 1048.2,493.0 Q1059.8,495.2 1071.3,494.2 Q1082.8,494.0 1094.3,493.0 Q1105.9,495.2 1117.4,494.2 Q1128.9,494.0 1140.5,493.0 Q1152.0,495.2 1163.5,494.2"/><text class="mm-s" x="939" y="489" text-anchor="start">Curipod: відгук кожному</text></a>
+<a class="mm-leaf" href="https://a64151368-dot.github.io/IV-congres-T/" target="_blank" rel="noopener"><rect class="mm-hit" x="937" y="497" width="224" height="32" rx="10"/><path class="mm-ul" d="M943.0,526.0 Q954.8,527.0 966.5,526.0 Q978.2,528.2 990.0,527.2 Q1001.8,527.0 1013.5,526.0 Q1025.2,528.2 1037.0,527.2 Q1048.8,527.0 1060.5,526.0 Q1072.2,528.2 1084.0,527.2 Q1095.8,527.0 1107.5,526.0 Q1119.2,528.2 1131.0,527.2 Q1142.8,527.0 1154.5,526.0"/><text class="mm-s" x="949" y="522" text-anchor="start">п’ять рішень на уроці</text></a>
+<use class="mm-ic" href="#ic-pencil" x="1176" y="250" width="74" height="80"/>
+</g></g>
+<g class="mm-node" style="--c:#7656C4;--cs:#ECE6FB;--d:0.51s" aria-label="Етап 4: Ціль і рефлексія"><g class="mm-in">
+<path class="mm-br" d="M793.6,513.3 L794.8,518.2 L796.0,523.0 L797.2,527.8 L798.4,532.5 L799.7,537.2 L801.0,541.8 L802.3,546.3 L803.7,550.8 L805.0,555.2 L806.4,559.5 L807.9,563.8 L809.3,568.0 L810.8,572.2 L812.3,576.3 L813.9,580.4 L815.4,584.4 L817.0,588.3 L818.7,592.2 L820.3,596.0 L822.0,599.7 L823.7,603.4 L825.4,607.0 L827.2,610.6 L829.0,614.1 L830.8,617.5 L832.6,620.9 L834.5,624.2 L836.4,627.5 L838.3,630.7 L840.3,633.8 L842.2,636.9 L844.2,639.9 L846.3,642.8 L848.3,645.7 L850.4,648.5 L852.5,651.3 L854.6,654.0 L856.8,656.6 L858.9,659.2 L861.2,661.7 L862.8,660.3 L860.9,657.7 L858.9,654.9 L857.0,652.2 L855.2,649.4 L853.3,646.5 L851.5,643.6 L849.7,640.6 L847.9,637.6 L846.2,634.5 L844.5,631.3 L842.8,628.1 L841.2,624.9 L839.6,621.6 L838.0,618.2 L836.4,614.8 L834.9,611.3 L833.4,607.7 L831.9,604.1 L830.4,600.5 L829.0,596.8 L827.6,593.0 L826.2,589.2 L824.9,585.3 L823.6,581.4 L822.3,577.4 L821.1,573.4 L819.8,569.3 L818.6,565.1 L817.5,560.9 L816.3,556.6 L815.2,552.3 L814.1,547.9 L813.0,543.4 L812.0,538.9 L811.0,534.4 L810.0,529.8 L809.1,525.1 L808.1,520.3 L807.2,515.5 L806.4,510.7Z" filter="url(#rough)"/>
+<path class="mm-ul mm-ul-t" d="M862.0,661.0 Q874.6,662.0 887.3,661.0 Q899.9,663.2 912.6,662.2 Q925.2,662.0 937.8,661.0 Q950.5,663.2 963.1,662.2 Q975.8,662.0 988.4,661.0 Q1001.0,663.2 1013.7,662.2 Q1026.3,662.0 1039.0,661.0 Q1051.6,663.2 1064.2,662.2 Q1076.9,662.0 1089.5,661.0 Q1102.2,663.2 1114.8,662.2"/>
+<text class="mm-t" x="870" y="651" text-anchor="start"><tspan class="mm-num">4</tspan><tspan dx="10">Ціль і рефлексія</tspan></text>
+<a class="mm-leaf" href="https://a64151368-dot.github.io/IV-congres-T/#mxd4ev" target="_blank" rel="noopener"><rect class="mm-hit" x="870" y="671" width="242" height="32" rx="10"/><path class="mm-ul" d="M876.0,700.0 Q887.5,701.0 899.0,700.0 Q910.6,702.2 922.1,701.2 Q933.6,701.0 945.1,700.0 Q956.7,702.2 968.2,701.2 Q979.7,701.0 991.2,700.0 Q1002.8,702.2 1014.3,701.2 Q1025.8,701.0 1037.3,700.0 Q1048.9,702.2 1060.4,701.2 Q1071.9,701.0 1083.5,700.0 Q1095.0,702.2 1106.5,701.2"/><text class="mm-s" x="882" y="696" text-anchor="start">«Як минув мій тиждень?»</text></a>
+<a class="mm-leaf" href="https://a64151368-dot.github.io/25-Congres/#s03" target="_blank" rel="noopener"><rect class="mm-hit" x="892" y="704" width="224" height="32" rx="10"/><path class="mm-ul" d="M898.0,733.0 Q909.8,734.0 921.5,733.0 Q933.2,735.2 945.0,734.2 Q956.8,734.0 968.5,733.0 Q980.2,735.2 992.0,734.2 Q1003.8,734.0 1015.5,733.0 Q1027.2,735.2 1039.0,734.2 Q1050.8,734.0 1062.5,733.0 Q1074.2,735.2 1086.0,734.2 Q1097.8,734.0 1109.5,733.0"/><text class="mm-s" x="904" y="729" text-anchor="start">олімпіади: мій поступ</text></a>
+<a class="mm-leaf" href="https://a64151368-dot.github.io/Presentation/" target="_blank" rel="noopener"><rect class="mm-hit" x="902" y="737" width="157" height="32" rx="10"/><path class="mm-ul" d="M908.0,766.0 Q920.1,767.0 932.2,766.0 Q944.2,768.2 956.3,767.2 Q968.4,767.0 980.5,766.0 Q992.6,768.2 1004.7,767.2 Q1016.8,767.0 1028.8,766.0 Q1040.9,768.2 1053.0,767.2"/><text class="mm-s" x="914" y="762" text-anchor="start">учень як автор</text></a>
+<use class="mm-ic" href="#ic-cup" x="750" y="672" width="74" height="80"/>
+</g></g>
+<g class="mm-node" style="--c:#C2508A;--cs:#FBE6F1;--d:0.63s" aria-label="педагогічна умова: Психологічна безпека"><g class="mm-in">
+<path class="mm-br" d="M457.8,424.7 L456.0,423.6 L454.2,422.5 L452.3,421.5 L450.5,420.5 L448.7,419.6 L446.8,418.7 L445.0,417.9 L443.2,417.1 L441.4,416.4 L439.5,415.7 L437.7,415.1 L435.9,414.5 L434.1,414.0 L432.3,413.6 L430.5,413.2 L428.7,412.8 L426.9,412.5 L425.1,412.3 L423.3,412.1 L421.5,412.0 L419.7,411.9 L418.0,411.9 L416.2,411.9 L414.5,412.0 L412.7,412.1 L411.0,412.3 L409.2,412.5 L407.5,412.8 L405.8,413.1 L404.1,413.5 L402.4,413.9 L400.7,414.4 L399.1,415.0 L397.4,415.5 L395.7,416.2 L394.1,416.8 L392.4,417.6 L390.8,418.3 L389.2,419.1 L387.5,420.0 L388.5,422.0 L390.1,421.4 L391.8,420.9 L393.5,420.4 L395.1,419.9 L396.8,419.6 L398.4,419.2 L400.0,418.9 L401.7,418.7 L403.3,418.5 L404.9,418.4 L406.5,418.3 L408.1,418.2 L409.7,418.2 L411.2,418.3 L412.8,418.4 L414.3,418.5 L415.9,418.7 L417.4,418.9 L419.0,419.2 L420.5,419.5 L422.0,419.9 L423.5,420.3 L425.0,420.7 L426.5,421.2 L428.0,421.8 L429.5,422.4 L431.0,423.0 L432.5,423.7 L434.0,424.4 L435.5,425.2 L436.9,426.0 L438.4,426.8 L439.9,427.7 L441.4,428.7 L442.8,429.6 L444.3,430.7 L445.8,431.8 L447.2,432.9 L448.7,434.0 L450.2,435.3Z" filter="url(#rough)"/>
+<path class="mm-ul mm-ul-t" d="M388.0,421.0 Q376.0,422.0 364.0,421.0 Q352.0,423.2 340.0,422.2 Q328.0,422.0 316.0,421.0 Q304.0,423.2 292.0,422.2 Q280.0,422.0 268.0,421.0 Q256.0,423.2 244.0,422.2 Q232.0,422.0 220.0,421.0 Q208.0,423.2 196.0,422.2 Q184.0,422.0 172.0,421.0 Q160.0,423.2 148.0,422.2 Q136.0,422.0 124.0,421.0 Q112.0,423.2 100.0,422.2 Q88.0,422.0 76.0,421.0"/>
+<text class="mm-t" x="380" y="411" text-anchor="end">Психологічна безпека</text>
+<text class="mm-k" x="380" y="362" text-anchor="end">педагогічна умова</text>
+<a class="mm-leaf" href="https://a64151368-dot.github.io/Sila-st/" target="_blank" rel="noopener"><rect class="mm-hit" x="176" y="431" width="204" height="32" rx="10"/><path class="mm-ul" d="M374.0,460.0 Q362.0,461.0 349.9,460.0 Q337.9,462.2 325.9,461.2 Q313.8,461.0 301.8,460.0 Q289.8,462.2 277.8,461.2 Q265.7,461.0 253.7,460.0 Q241.7,462.2 229.6,461.2 Q217.6,461.0 205.6,460.0 Q193.5,462.2 181.5,461.2"/><text class="mm-s" x="368" y="456" text-anchor="end">8 практик стійкості</text></a>
+<a class="mm-leaf" href="https://a64151368-dot.github.io/IV-congres-T/gaid-uchnia-smarti.html" target="_blank" rel="noopener"><rect class="mm-hit" x="134" y="464" width="224" height="32" rx="10"/><path class="mm-ul" d="M352.0,493.0 Q340.2,494.0 328.5,493.0 Q316.8,495.2 305.0,494.2 Q293.2,494.0 281.5,493.0 Q269.8,495.2 258.0,494.2 Q246.2,494.0 234.5,493.0 Q222.8,495.2 211.0,494.2 Q199.2,494.0 187.5,493.0 Q175.8,495.2 164.0,494.2 Q152.2,494.0 140.5,493.0"/><text class="mm-s" x="346" y="489" text-anchor="end">«Гайд учня зі Смарті»</text></a>
+<a class="mm-leaf" href="https://a64151368-dot.github.io/IV-congres-T/#s05" target="_blank" rel="noopener"><rect class="mm-hit" x="200" y="497" width="148" height="32" rx="10"/><path class="mm-ul" d="M342.0,526.0 Q328.4,527.0 314.9,526.0 Q301.4,528.2 287.8,527.2 Q274.2,527.0 260.7,526.0 Q247.1,528.2 233.6,527.2 Q220.1,527.0 206.5,526.0"/><text class="mm-s" x="336" y="522" text-anchor="end">клас і родини</text></a>
+<use class="mm-ic" href="#ic-house" x="60" y="250" width="74" height="80"/>
+</g></g>
+<g class="mm-node" style="--c:#E07A1F;--cs:#FFE9D3;--d:0.75s" aria-label="для колег і закладу: Поширення досвіду"><g class="mm-in">
+<path class="mm-br" d="M493.6,510.7 L492.8,515.5 L491.8,520.3 L490.9,525.0 L489.8,529.6 L488.8,534.2 L487.6,538.8 L486.5,543.3 L485.2,547.7 L484.0,552.1 L482.6,556.4 L481.3,560.6 L479.8,564.8 L478.4,569.0 L476.8,573.1 L475.3,577.1 L473.6,581.1 L472.0,585.0 L470.3,588.9 L468.5,592.7 L466.7,596.5 L464.8,600.2 L462.8,603.8 L460.9,607.4 L458.8,610.9 L456.8,614.4 L454.6,617.9 L452.4,621.2 L450.2,624.6 L447.9,627.8 L445.6,631.0 L443.2,634.2 L440.7,637.3 L438.3,640.3 L435.7,643.3 L433.1,646.3 L430.4,649.2 L427.7,652.0 L425.0,654.8 L422.2,657.5 L419.3,660.2 L420.7,661.8 L423.8,659.3 L426.8,656.8 L429.8,654.2 L432.8,651.5 L435.7,648.7 L438.5,645.9 L441.3,643.1 L444.1,640.1 L446.8,637.1 L449.4,634.1 L452.0,631.0 L454.6,627.8 L457.1,624.5 L459.6,621.2 L462.0,617.9 L464.4,614.4 L466.7,610.9 L469.0,607.4 L471.2,603.7 L473.3,600.0 L475.5,596.3 L477.5,592.5 L479.6,588.6 L481.6,584.7 L483.5,580.7 L485.4,576.6 L487.2,572.5 L489.0,568.3 L490.7,564.1 L492.4,559.8 L494.0,555.4 L495.6,551.0 L497.1,546.5 L498.6,541.9 L500.0,537.3 L501.4,532.6 L502.7,527.9 L504.0,523.1 L505.2,518.2 L506.4,513.3Z" filter="url(#rough)"/>
+<path class="mm-ul mm-ul-t" d="M420.0,661.0 Q407.8,662.0 395.7,661.0 Q383.5,663.2 371.3,662.2 Q359.2,662.0 347.0,661.0 Q334.9,663.2 322.7,662.2 Q310.5,662.0 298.4,661.0 Q286.2,663.2 274.0,662.2 Q261.9,662.0 249.7,661.0 Q237.5,663.2 225.4,662.2 Q213.2,662.0 201.1,661.0 Q188.9,663.2 176.7,662.2 Q164.6,662.0 152.4,661.0"/>
+<text class="mm-t" x="412" y="651" text-anchor="end">Поширення досвіду</text>
+<text class="mm-k" x="412" y="602" text-anchor="end">для колег і закладу</text>
+<a class="mm-leaf" href="https://a64151368-dot.github.io/Prof-and-obmin/#evidence" target="_blank" rel="noopener"><rect class="mm-hit" x="132" y="671" width="280" height="32" rx="10"/><path class="mm-ul" d="M406.0,700.0 Q393.8,701.0 381.6,700.0 Q369.4,702.2 357.2,701.2 Q345.0,701.0 332.8,700.0 Q320.6,702.2 308.4,701.2 Q296.2,701.0 284.0,700.0 Q271.8,702.2 259.5,701.2 Q247.3,701.0 235.1,700.0 Q222.9,702.2 210.7,701.2 Q198.5,701.0 186.3,700.0 Q174.1,702.2 161.9,701.2 Q149.7,701.0 137.5,700.0"/><text class="mm-s" x="400" y="696" text-anchor="end">виступи та методичні заходи</text></a>
+<a class="mm-leaf" href="https://a64151368-dot.github.io/Obmin-dosvid/" target="_blank" rel="noopener"><rect class="mm-hit" x="233" y="704" width="157" height="32" rx="10"/><path class="mm-ul" d="M384.0,733.0 Q371.9,734.0 359.8,733.0 Q347.8,735.2 335.7,734.2 Q323.6,734.0 311.5,733.0 Q299.4,735.2 287.3,734.2 Q275.2,734.0 263.2,733.0 Q251.1,735.2 239.0,734.2"/><text class="mm-s" x="378" y="729" text-anchor="end">обмін досвідом</text></a>
+<a class="mm-leaf" href="https://a64151368-dot.github.io/Prof-spilnota/" target="_blank" rel="noopener"><rect class="mm-hit" x="166" y="737" width="214" height="32" rx="10"/><path class="mm-ul" d="M374.0,766.0 Q361.4,767.0 348.8,766.0 Q336.1,768.2 323.5,767.2 Q310.9,767.0 298.2,766.0 Q285.6,768.2 273.0,767.2 Q260.4,767.0 247.8,766.0 Q235.1,768.2 222.5,767.2 Q209.9,767.0 197.2,766.0 Q184.6,768.2 172.0,767.2"/><text class="mm-s" x="368" y="762" text-anchor="end">професійні спільноти</text></a>
+<a class="mm-leaf" href="https://a64151368-dot.github.io/Publication/" target="_blank" rel="noopener"><rect class="mm-hit" x="104" y="770" width="262" height="32" rx="10"/><path class="mm-ul" d="M360.0,799.0 Q347.5,800.0 335.1,799.0 Q322.6,801.2 310.1,800.2 Q297.6,800.0 285.1,799.0 Q272.7,801.2 260.2,800.2 Q247.7,800.0 235.2,799.0 Q222.8,801.2 210.3,800.2 Q197.8,800.0 185.3,799.0 Q172.9,801.2 160.4,800.2 Q147.9,800.0 135.5,799.0 Q123.0,801.2 110.5,800.2"/><text class="mm-s" x="354" y="795" text-anchor="end">публікації й напрацювання</text></a>
+<use class="mm-ic" href="#ic-gift" x="470" y="672" width="74" height="80"/>
+</g></g><g class="mm-centre" aria-hidden="true">
+<ellipse cx="650" cy="500" rx="210" ry="40" fill="#F6C987" stroke="#36261E" stroke-width="2.8" filter="url(#rough)"/>
+<text class="mm-plate"><textPath href="#plate-arc" startOffset="50%" text-anchor="middle">результат: поступ кожного учня</textPath></text>
+<g class="mm-sprout" filter="url(#rough)"><path d="M650 322 C648 304 652 292 650 278" stroke="#4E8A22" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M650 290 c-8-22-34-26-44-18 10 18 30 24 44 18z" fill="#6FAF3A" stroke="#36261E" stroke-width="2.4"/>
+<path d="M650 282 c10-22 36-24 46-14-10 18-32 22-46 14z" fill="#8DC85A" stroke="#36261E" stroke-width="2.4"/></g>
+<text class="mm-zone" x="650" y="346" text-anchor="middle">зона зростання учня</text>
+<text class="mm-c3d" x="654" y="394" text-anchor="middle">Авторська модель</text>
+<text class="mm-c" x="650" y="390" text-anchor="middle">Авторська модель</text>
+<text class="mm-c3d mm-c2" x="654" y="436" text-anchor="middle">персоналізованого</text>
+<text class="mm-c mm-c2" x="650" y="432" text-anchor="middle">персоналізованого</text>
+<text class="mm-c3d mm-c2" x="654" y="476" text-anchor="middle">навчання</text>
+<text class="mm-c mm-c2" x="650" y="472" text-anchor="middle">навчання</text>
+</g></svg>
+<div class="mm-mobc" aria-hidden="true"><i class="z">зона зростання учня</i><span>Авторська модель</span><b>персоналізованого навчання</b><i>результат: поступ кожного учня</i></div>
+<ul class="mm-mob"><li style="--c:#3A76C4;--cs:#E3EEFB"><div class="mh"><svg class="mi" viewBox="-6 -8 82 90" aria-hidden="true"><use href="#ic-bulb"/></svg><b>1 · Діагностика</b></div><div class="ml"><a href="https://a64151368-dot.github.io/1-Kongres/" target="_blank" rel="noopener">вхідна та підсумкова діагностика</a><a href="https://a64151368-dot.github.io/Catch-Up/" target="_blank" rel="noopener">Catch-Up: 53,3 → 71,7 % (18 учнів)</a></div></li><li style="--c:#2A9473;--cs:#DFF4EC"><div class="mh"><svg class="mi" viewBox="-6 -8 82 90" aria-hidden="true"><use href="#ic-phone"/></svg><b>2 · Персональний маршрут</b></div><div class="ml"><a href="https://a64151368-dot.github.io/My-sites/" target="_blank" rel="noopener">сайти-навігатори</a><a href="https://a64151368-dot.github.io/Publication/" target="_blank" rel="noopener">маршрутні листи</a><a href="https://a64151368-dot.github.io/Test/" target="_blank" rel="noopener">тренажери</a><a href="https://a64151368-dot.github.io/Lab-7/" target="_blank" rel="noopener">віртуальні лабораторії</a><a href="https://www.thinglink.com/scene/2124628636660138470" target="_blank" rel="noopener">мій освітній простір</a></div></li><li style="--c:#E2506B;--cs:#FFE1E7"><div class="mh"><svg class="mi" viewBox="-6 -8 82 90" aria-hidden="true"><use href="#ic-pencil"/></svg><b>3 · Тьюторський супровід</b></div><div class="ml"><a href="https://a64151368-dot.github.io/Catch-Up/" target="_blank" rel="noopener">технологія Catch-Up і відеоурок</a><a href="https://a64151368-dot.github.io/Metodic/curipod.html" target="_blank" rel="noopener">Curipod: відгук кожному</a><a href="https://a64151368-dot.github.io/IV-congres-T/" target="_blank" rel="noopener">п’ять рішень на уроці</a></div></li><li style="--c:#7656C4;--cs:#ECE6FB"><div class="mh"><svg class="mi" viewBox="-6 -8 82 90" aria-hidden="true"><use href="#ic-cup"/></svg><b>4 · Ціль і рефлексія</b></div><div class="ml"><a href="https://a64151368-dot.github.io/IV-congres-T/#mxd4ev" target="_blank" rel="noopener">«Як минув мій тиждень?»</a><a href="https://a64151368-dot.github.io/25-Congres/#s03" target="_blank" rel="noopener">олімпіади: мій поступ</a><a href="https://a64151368-dot.github.io/Presentation/" target="_blank" rel="noopener">учень як автор</a></div></li><li style="--c:#C2508A;--cs:#FBE6F1"><div class="mh"><svg class="mi" viewBox="-6 -8 82 90" aria-hidden="true"><use href="#ic-house"/></svg><small>педагогічна умова</small><b>Психологічна безпека</b></div><div class="ml"><a href="https://a64151368-dot.github.io/Sila-st/" target="_blank" rel="noopener">8 практик стійкості</a><a href="https://a64151368-dot.github.io/IV-congres-T/gaid-uchnia-smarti.html" target="_blank" rel="noopener">«Гайд учня зі Смарті»</a><a href="https://a64151368-dot.github.io/IV-congres-T/#s05" target="_blank" rel="noopener">клас і родини</a></div></li><li style="--c:#E07A1F;--cs:#FFE9D3"><div class="mh"><svg class="mi" viewBox="-6 -8 82 90" aria-hidden="true"><use href="#ic-gift"/></svg><small>для колег і закладу</small><b>Поширення досвіду</b></div><div class="ml"><a href="https://a64151368-dot.github.io/Prof-and-obmin/#evidence" target="_blank" rel="noopener">виступи та методичні заходи</a><a href="https://a64151368-dot.github.io/Obmin-dosvid/" target="_blank" rel="noopener">обмін досвідом</a><a href="https://a64151368-dot.github.io/Prof-spilnota/" target="_blank" rel="noopener">професійні спільноти</a><a href="https://a64151368-dot.github.io/Publication/" target="_blank" rel="noopener">публікації й напрацювання</a></div></li></ul>
+</div>
+</section>
+</div>
+
+<script>
+(function(){var mm=document.querySelector('.mm');if(!mm)return;
+ function wob(x0,x1,y){var n=Math.max(2,Math.round(Math.abs(x1-x0)/23)),d=(x1-x0)/n,o='M'+x0.toFixed(1)+','+y.toFixed(1);for(var i=1;i<=n;i++){o+=' Q'+(x0+d*(i-.5)).toFixed(1)+','+(y+(i%2?1:2.2)).toFixed(1)+' '+(x0+d*i).toFixed(1)+','+(y+(i%2?0:1.2)).toFixed(1)}return o}
+ function fit(){mm.querySelectorAll('.mm-svg text.mm-t,.mm-svg text.mm-s').forEach(function(t){var ul=t.previousElementSibling;if(!ul||!ul.classList.contains('mm-ul'))return;var b;try{b=t.getBBox()}catch(e){return}if(!b.width)return;
+  var R=t.getAttribute('text-anchor')==='end',y=+t.getAttribute('y')+(t.classList.contains('mm-t')?10:4),x0=R?b.x+b.width+6:b.x-6,x1=R?b.x-6:b.x+b.width+6;ul.setAttribute('d',wob(x0,x1,y));
+  var h=ul.previousElementSibling;if(h&&h.classList.contains('mm-hit')){h.setAttribute('x',(b.x-12).toFixed(0));h.setAttribute('width',(b.width+24).toFixed(0))}})}
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);
+ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){mm.classList.add('play');io.disconnect()}})},{threshold:.2});io.observe(mm)}else mm.classList.add('play');})();
+</script>
+</body>
+</html>
