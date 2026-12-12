@@ -894,7 +894,7 @@ const go=(m,p=0)=>{location.hash=m<0?"home":`m${m+1}-${p+1}`};
 const hrefOf=(m,p)=>m<0?"#home":`#m${m+1}-${p+1}`;
 let instant=false;
 function home(){
- const s=el('<div><header class="htop"><h1>Сіянко Алла Василівна</h1><div class="role">Вчителька фізики і математики, тьюторка-фасилітаторка</div><div class="org">Вищетарасівський ліцей Мирівської сільської ради Нікопольського району</div></header><section class="sec" id="card" aria-label="Портфоліо"></section></div>');
+ const s=el('<div><header class="htop"><h1>Сіянко Алла Василівна</h1><div class="role">Вчитель фізики і математики, тьюторка-фасилітаторка</div><div class="org">Вищетарасівський ліцей Мирівської сільської ради Нікопольського району</div></header><section class="sec" id="card" aria-label="Портфоліо"></section></div>');
  $("#card",s).append(embedBlock());
  return s}
 function pager(i){const f=(j,txt,o)=>{const b=el(`<button class="go ${o?"o":""}">${txt}</button>`);b.onclick=()=>go(...FLAT[j]);return b},w=el('<div class="pager"></div>');
@@ -927,7 +927,7 @@ function setCur(){const h=location.hash,r=/^#m(\d+)-(\d+)$/.exec(h),cur=r&&DATA[
  })}
 function navClick(e){const a=e.target.closest("a[href^='#']");if(!a)return;e.preventDefault();const h=a.getAttribute("href");instant=true;setTimeout(()=>instant=false,400);
  if((location.hash||"#home")===h)route();else location.hash=h}
-const NAVD=[["#home", "Головна", "Головна", "Картка вчительки: освіта, стаж, кваліфікація, кредо, методична проблема"], ["#m1-1", "Професійний профіль", "Профіль", "Документи: освіта, індивідуальна освітня траєкторія, попередній атестаційний лист, сертифікати"], ["#m2-1", "Цифровий інструментарій", "Інструментарій", "Дев’ять напрямів: цифрові засоби, якими реалізується авторська методична система"], ["#m3-1", "Освітні проєкти та тьюторство", "Тьюторство", "Тьюторські заходи й технологія Catch-Up: чого навчилася і як застосувала на уроках"], ["#m4-1", "Професійні спільноти та обмін досвідом", "Спільноти й досвід", "Де я навчалася з колегами і чим ділюся сама: виступи, МО, тижні МІФ"]];
+const NAVD=[["#home", "Головна", "Головна", "Картка вчителя: освіта, стаж, кваліфікація, кредо, методична проблема"], ["#m1-1", "Професійний профіль", "Профіль", "Документи: освіта, індивідуальна освітня траєкторія, попередній атестаційний лист, сертифікати"], ["#m2-1", "Цифровий інструментарій", "Інструментарій", "Дев’ять напрямів: цифрові засоби, якими реалізується авторська методична система"], ["#m3-1", "Освітні проєкти та тьюторство", "Тьюторство", "Тьюторські заходи й технологія Catch-Up: чого навчилася і як застосувала на уроках"], ["#m4-1", "Професійні спільноти та обмін досвідом", "Спільноти й досвід", "Де я навчалася з колегами і чим ділюся сама: виступи, МО, тижні МІФ"]];
 $("#topnav").innerHTML=NAVD.map(([h,t,s,d])=>`<a href="${h}" title="${d}"><span class="nfull">${t}</span><span class="nshort">${s}</span></a>`).join("");
 $("#topnav").onclick=navClick;document.addEventListener("click",e=>{if(e.target.closest(".cta a,.method-actions a"))navClick(e)});
 addEventListener("hashchange",route);
