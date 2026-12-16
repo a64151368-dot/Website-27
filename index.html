@@ -633,7 +633,7 @@ body.methodika-active .methodika-floaters{display:block}
 
 <footer><div class="theme-picker"><span>Стиль оформлення:</span><div class="dots" id="dots" aria-label="Вибір теми"></div></div><div>© 2026 Сіянко Алла Василівна · цифровий методичний хаб · міжатестаційний період 2022–2027 · атестація 2026/2027</div></footer>
 <div class="ov" id="ov"><div class="glass modal" role="dialog" aria-modal="true"><button class="x" id="mx" aria-label="Закрити">&times;</button><div id="mb"></div></div></div>
-<div class="dov" id="dov"><div class="dwin" role="dialog" aria-modal="true" aria-labelledby="dtt"><div class="dhd"><h3 id="dtt"></h3><a class="dop" id="dop" target="_blank" rel="noopener noreferrer" hidden><svg viewBox="0 0 24 24" width="16" height="16"><path d="M7 17 17 7M9 7h8v8"/></svg><span>Відкрити окремо</span></a><button class="dx" id="dx" type="button" aria-label="Закрити"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="dbd" id="dbd"></div></div></div>
+<div class="dov" id="dov"><div class="dwin" role="dialog" aria-modal="true" aria-labelledby="dtt"><div class="dhd"><button class="dop dhome" id="dhome" type="button" aria-label="Повернутися до портфоліо" title="Повернутися до портфоліо"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Портфоліо</span></button><h3 id="dtt"></h3><button class="dop" id="dfull" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-max" d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/><path class="i-min" d="M4 9h5V4M20 9h-5V4M4 15h5v5M20 15h-5v5"/></svg><span>На все вікно</span></button><a class="dop" id="dop" target="_blank" rel="noopener noreferrer" aria-label="Відкрити в новій вкладці" title="Відкрити в новій вкладці" hidden><svg viewBox="0 0 24 24" width="16" height="16"><path d="M7 17 17 7M9 7h8v8"/></svg><span>Нова вкладка</span></a><button class="dx" id="dx" type="button" aria-label="Закрити"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="dbd" id="dbd"></div></div></div>
 <script>
 /* ═══ 1. СТИЛІ: щоб додати новий, скопіюйте будь-який об'єкт і змініть кольори ═══ */
 const THEMES={
@@ -1225,34 +1225,100 @@ header .bar-top{display:flex;align-items:center;justify-content:center;min-width
 @media(max-width:380px){.edu-chips{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.edu-cloud::before,.edu-cloud::after,.edu-shine,.edu-chip{animation:none!important}.edu-shine{display:none}.edu-cloud,.edu-name,.edu-photo{transition:none}}
 </style>
+<style id="one-window-full">
+/* Вікно матеріалу: звичайне ↔ на все вікно браузера */
+button.dop{cursor:pointer;font-family:inherit;line-height:1.5}
+.dhome,.dop .i-min{display:none}
+#dov.full .dhome{display:inline-flex;background:var(--p);color:var(--on)}
+#dov.full .dop .i-min{display:inline}#dov.full .dop .i-max{display:none}
+#dov.full{padding:0!important}
+#dov.full .dwin{width:100%!important;max-width:none!important;height:100vh!important;height:100dvh!important;max-height:none!important;border:0;border-radius:0;background:var(--solid);box-shadow:none;animation:none}
+#dov.full .dhd{padding:8px max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left));padding-top:max(8px,env(safe-area-inset-top));box-shadow:0 1px 0 var(--sh)}
+#dov.full .dhd h3{font-size:1.05rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#dov.full .dx{flex-basis:38px;width:38px;height:38px}
+#dov.full .dbd{margin:0;border:0;border-radius:0}
+.dhd .dop:focus-visible,.dback:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media(max-width:760px){.dhd{gap:8px}.dhd .dop span{display:none}.dhd .dop{padding:10px}}
+</style>
 <script id="one-window">
+/* ═══ ЄДИНЕ ВІКНО МАТЕРІАЛІВ ═══
+   • посилання на власні сайти відкриваються у вікні поверх портфоліо;
+   • «На все вікно» розгортає його на весь екран браузера без перезавантаження матеріалу;
+   • «Нова вкладка» відкриває портфоліо з цим матеріалом (адреса …/Website-27/?w=Prof-spilnota/#m4-1),
+     тому шапка з кнопкою «Портфоліо» є і там;
+   • кнопка «Назад» браузера закриває вікно, а оновлення сторінки його зберігає. */
 (function(){
- var HOST="a64151368-dot.github.io",stack=[];
- var dov=document.getElementById("dov"),hd=dov.querySelector(".dhd");
- var back=document.createElement("button");back.type="button";back.className="dback";back.hidden=true;back.innerHTML="← Назад";hd.insertBefore(back,hd.firstChild);
+ var HOST="a64151368-dot.github.io",ROOT="https://"+HOST+"/",HUBP="/Website-27/";
+ var stack=[],full=false,cur=null,title0=document.title;
+ var d=0,len=0; /* d — скільки записів історії додало вікно; len — довжина історії після останнього з них */
+ var dov=document.getElementById("dov"),hd=dov.querySelector(".dhd"),dx=document.getElementById("dx"),dop=document.getElementById("dop");
+ var bFull=document.getElementById("dfull"),bHome=document.getElementById("dhome"),tt=document.getElementById("dtt");
+ var back=document.createElement("button");back.type="button";back.className="dback";back.hidden=true;back.innerHTML="← Назад";hd.insertBefore(back,tt);
+ function isOn(){return dov.classList.contains("on")}
  function label(a){var s=(a.getAttribute("aria-label")||a.textContent||"").replace(/\s*\(відкри[^)]*\)\s*/g," ").replace(/\s+/g," ").trim();return s.length>90?s.slice(0,88)+"…":s||"Матеріал портфоліо"}
  function own(a,doc){if(!a||!a.href||a.hasAttribute("download"))return false;var u;try{u=new URL(a.href,doc.baseURI)}catch(e){return false}
   if(u.host!==HOST)return false;if(/\.(pdf|docx?|pptx?|xlsx?|zip|png|jpe?g)$/i.test(u.pathname))return false;
   var here=doc.defaultView&&doc.defaultView.location;if(here&&u.pathname===here.pathname&&u.host===here.host)return false;return u.href}
- function show(t,u){stack.push({t:t,u:u});render()}
- function render(){var c=stack[stack.length-1];if(!c)return;docModal({t:c.t,u:c.u,o:c.u});back.hidden=stack.length<2;pass(c.u);
-  var f=document.querySelector("#dbd iframe");if(f)f.addEventListener("load",function(){hook(f);try{var tt=(f.contentDocument.title||"").split(/ [·|] /)[0].trim();if(tt){c.t=tt;document.getElementById("dtt").textContent=tt}}catch(e){}})}
- var pz=document.createElement("div");pz.className="dpass";hd.parentNode.insertBefore(pz,hd.nextSibling);
- function pass(u){var P=window.PORTFOLIO,r=P&&P.repoOf(u),s=r&&P.SITES[r];pz.hidden=true;pz.innerHTML=""}
- back.onclick=function(){stack.pop();render()};
- var x=document.getElementById("dx");x.addEventListener("click",function(){stack=[]});
- dov.addEventListener("click",function(e){if(e.target===dov)stack=[]});
- addEventListener("hashchange",function(){if(dov.classList.contains("on")){stack=[];closeDoc()}});
- function onClick(doc){return function(e){var a=e.target.closest&&e.target.closest("a[href]");var u=own(a,doc);if(!u)return;
-  e.preventDefault();e.stopPropagation();var inDov=doc!==document&&dov.classList.contains("on")&&doc.defaultView&&doc.defaultView.frameElement&&doc.defaultView.frameElement.closest("#dbd");
-  if(!inDov)stack=[];show(label(a),u)}}
- function hook(f){try{var d=f.contentDocument;if(!d||d.__ow)return;d.__ow=1;d.addEventListener("click",onClick(d),true);
-   [].forEach.call(d.querySelectorAll("iframe"),function(g){if(g.contentDocument&&g.contentDocument.readyState==="complete")hook(g);g.addEventListener("load",function(){hook(g)})})}catch(e){}}
+
+ /* адреси */
+ function clean(){return location.pathname+location.hash}
+ function deep(u){var x=new URL(u);return location.pathname+"?w="+encodeURIComponent(x.pathname.slice(1)+x.search+x.hash).replace(/%2F/g,"/")+location.hash}
+ function fromURL(){var w=new URLSearchParams(location.search).get("w");if(!w)return null;
+  try{var u=new URL(w,ROOT);return u.origin+"/"===ROOT&&u.pathname!=="/"&&!isHub(u)?u.href:null}catch(e){return null}} /* лише власні сайти */
+ function isHub(u){return u.pathname===HUBP||u.pathname===HUBP+"index.html"}
+ function save(push){if(!stack.length)return;var url=deep(stack[stack.length-1].u);
+  try{if(push){history.pushState(null,"",url);len=history.length}
+   history.replaceState({ow:stack.slice(),full:full,d:d,len:len},"",url)}catch(e){}}
+
+ /* розмір */
+ function setFull(v){full=v;dov.classList.toggle("full",v);bFull.setAttribute("aria-pressed",String(v));
+  var t=v?"Згорнути":"На все вікно";bFull.querySelector("span").textContent=t;bFull.title=t;bFull.setAttribute("aria-label",t)}
+ bFull.onclick=function(){setFull(!full);save()};
+ hd.addEventListener("dblclick",function(e){if(!e.target.closest("a,button"))bFull.click()});
+
+ /* показ */
+ function name(t){tt.textContent=t;document.title=t+" · Портфоліо"}
+ function render(){var c=stack[stack.length-1];if(!c)return;cur=c.u;docModal({t:c.t,u:c.u,o:deep(c.u)});name(c.t);back.hidden=stack.length<2;
+  var f=document.querySelector("#dbd iframe");if(f)f.addEventListener("load",function(){if(stack[stack.length-1]!==c||!isOn())return;hook(f);
+   try{var t=(f.contentDocument.title||"").split(/ [·|] /)[0].trim();if(t&&t!==c.t){c.t=t;name(t);save()}}catch(e){}})}
+ function show(t,u){if(!isOn()){stack=[];d=0}else if(d>0&&history.length!==len)d=-1;
+  if(d>=0)d++;stack.push({t:t,u:u});render();save(true)}
+
+ /* закриття */
+ var baseClose=closeDoc;
+ function hide(){if(isOn())baseClose();setFull(false);stack=[];cur=null;d=0;back.hidden=true;document.title=title0}
+ function close(){var n=d,tidy=n>0&&history.length===len,mine=history.state&&history.state.ow;hide();
+  if(mine)try{tidy?history.go(-n):history.replaceState(null,"",clean())}catch(e){}}
+ closeDoc=close;dx.onclick=close;bHome.onclick=close;
+ back.onclick=function(){if(stack.length<2)return;
+  if(d>0&&history.length===len)history.back();else{d=-1;stack.pop();render();save()}};
+ addEventListener("keydown",function(e){if(e.key==="Escape"&&isOn()&&full){e.stopImmediatePropagation();setFull(false);save()}},true);
+ addEventListener("popstate",function(e){var s=e.state;
+  if(s&&s.ow&&s.ow.length){stack=s.ow.slice();d=s.d;len=s.len;if(!isOn())setFull(!!s.full);if(!isOn()||cur!==stack[stack.length-1].u)render();save()}
+  else hide()});
+ addEventListener("hashchange",function(){if(history.state&&history.state.ow){dop.href=deep(cur);return}
+  hide();if(/[?&]w=/.test(location.search))try{history.replaceState(null,"",clean())}catch(e){}});
+
+ /* посилання на сторінці та всередині вбудованих сайтів */
+ function onClick(doc){return function(e){var a=e.target.closest&&e.target.closest("a[href]");if(a===dop)return;var u=own(a,doc);if(!u)return;
+  var x=new URL(u);e.preventDefault();e.stopPropagation();
+  if(isHub(x)){hide();try{history.replaceState(null,"",clean())}catch(_){}location.hash=x.hash||"#home";return} /* посилання на портфоліо: не відкривати його всередині себе */
+  if(e.ctrlKey||e.metaKey||e.shiftKey){open(deep(u),"_blank","noopener");return}
+  show(label(a),u)}}
+ function hook(f){try{var D=f.contentDocument;if(!D||D.__ow)return;D.__ow=1;D.addEventListener("click",onClick(D),true);
+   [].forEach.call(D.querySelectorAll("iframe"),function(g){if(g.contentDocument&&g.contentDocument.readyState==="complete")hook(g);g.addEventListener("load",function(){hook(g)})})}catch(e){}}
  document.addEventListener("click",onClick(document),true);
  function scan(){[].forEach.call(document.querySelectorAll("#stage iframe"),function(f){if(f.__ow)return;f.__ow=1;f.addEventListener("load",function(){hook(f)});hook(f)})}
  function hdr(){var h=document.querySelector("body>header");if(h)document.documentElement.style.setProperty("--hdr",Math.ceil(h.getBoundingClientRect().height)+"px")}
  addEventListener("resize",hdr);addEventListener("hashchange",function(){setTimeout(hdr,50)});setTimeout(hdr,60);
  new MutationObserver(scan).observe(document.getElementById("stage"),{childList:true,subtree:true});scan();
+
+ /* запуск: оновлення сторінки або відкриття в новій вкладці */
+ setFull(false);
+ var s=history.state,u=fromURL();
+ if(s&&s.ow&&s.ow.length&&u){stack=s.ow.slice();d=s.d;len=s.len;setFull(!!s.full);render()}
+ else if(u){var P=window.PORTFOLIO,r=P&&P.repoOf(u),q=r&&P.SITES[r];stack=[{t:q?q.t:"Матеріал портфоліо",u:u}];setFull(true);render();save()}
+ else if(/[?&]w=/.test(location.search))try{history.replaceState(null,"",clean())}catch(e){}
 })();
 </script>
 </body></html>
