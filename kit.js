@@ -96,16 +96,23 @@
   window.PORTFOLIO = api;
 
   /* ═══ ЧИТАБЕЛЬНІСТЬ: єдиний розмір і контраст тексту для всіх сайтів ═══
-     Підписи й дрібні позначки — не менші за 14 px, звичайний текст — 16–18 px,
-     блідий сірий чи бежевий текст стає темнішим. Заголовки не змінюються.
-     Щоб зробити текст ще більшим або меншим, правте лише праву колонку SIZES. */
-  var SIZES = [ /* було → стало, px */
-    [8, 14], [12, 14.5], [13, 15], [13.5, 16], [15, 16.5], [16, 17], [17, 18], [18, 18.5], [20, 20]
+     Орієнтир — 14 пунктів, як у Word: це 18,7 px. Звичайний текст — 14–15 пт,
+     короткі позначки-плашки — 12–13 пт. На телефоні — на крок менше, щоб рядки не були закороткі.
+     Блідий сірий чи бежевий текст стає темнішим. Великі заголовки не змінюються.
+     Щоб змінити розмір, правте лише праві числа (px). */
+  var WIDE = [ /* комп'ютер: було → стало */
+    [8, 15], [11, 16], [12, 17], [13, 18.7], [14, 18.7], [15, 19], [16, 19.5], [17, 20], [18, 20.5], [20, 21.5], [24, 24.5], [26, 26]
   ];
-  var MIN = 14, CONTRAST = 8;
+  var PHONE = [ /* телефон: було → стало */
+    [8, 14], [11, 14.5], [12, 15], [13, 17], [15, 17.5], [17, 18.5], [20, 20.5], [22, 22]
+  ];
+  var SIZES = WIDE, MIN = 16, CONTRAST = 8;
   /* Точкові поправки там, де більшому тексту тісно */
-  var TWEAKS = ".dd small{letter-spacing:-.045em;margin-left:-4px;white-space:nowrap}.txt .kicker{white-space:normal!important}" +
-    "@media(max-width:700px){.plate{font-size:10px!important}}";
+  var TWEAKS = ".dd small{font-size:14px!important;letter-spacing:-.045em;margin-left:-4px;white-space:nowrap}.txt .kicker{white-space:normal!important}" +
+    "@media(min-width:761px){.bar nav a{font-size:15.5px!important;padding-left:11px!important;padding-right:11px!important}" +
+    "html body header #topnav a{font-size:16px!important;padding-left:10px!important;padding-right:10px!important}" +
+    ".cloud-card-count{font-size:15px!important;white-space:nowrap}.plate{font-size:15px!important}}" +
+    "@media(max-width:760px){html body header #topnav a{font-size:14.5px!important}.brand-pill{font-size:12px!important}.cloud-card-text{font-size:14px!important;letter-spacing:-.03em}.cloud-card-count{font-size:12.5px!important;white-space:nowrap}.mm-mob,.mm-mob *{min-width:0;overflow-wrap:anywhere}.mm-mob a{white-space:normal!important}.plate{font-size:10px!important}}";
   /* Сторінки портфоліо без kit.js: головний сайт застосовує правило до них, коли відкриває їх у вікні */
   var ALSO = /^\/(Website-27|Stepin|Presentation|Test|SYP|pedagogical-system|intellect)\/|^\/(Math-5|Math-7|Physics-8|InTeractive|Lab-7|Lab-8|Lab-9|Lab-11|Laba-10|K-P|Online-whiteboard|Drobi)\/(index\.html)?$/; /* у навчальних сайтів — лише головні сторінки: ігри й лабораторні не чіпаємо */
 
@@ -170,6 +177,7 @@
   function readable(doc) {
     var W = doc.defaultView; if (!W || !doc.body) return;
     var rem = parseFloat(W.getComputedStyle(doc.documentElement).fontSize) || 16, did = false;
+    var phone = W.innerWidth <= 760; SIZES = phone ? PHONE : WIDE; MIN = phone ? 14 : 16;
     [].forEach.call(doc.styleSheets, function (s) {
       if (s.__pkRead) return;
       try { var rules = s.cssRules; s.__pkRead = true; fixRules(doc, rules, rem); did = true; } catch (e) {} /* шрифти з інших доменів */
