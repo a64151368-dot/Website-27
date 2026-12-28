@@ -3,6 +3,7 @@
    Один файл для всіх сайтів. Він:
    • дає кожному сайту однаковий «паспорт»: позначка, складник методичної системи, результат, докази;
    • показує кнопку «← Портфоліо», коли сайт відкрито окремо (не всередині головного сайту);
+   • робить текст читабельним на всіх сайтах: розмір і контраст (розділ «ЧИТАБЕЛЬНІСТЬ»);
    • головний сайт бере звідси ті самі дані для вікон і сторінки «Методична система».
    Щоб змінити текст паспорта — правте лише цей файл.
    ═══════════════════════════════════════════════════════════════ */
@@ -93,6 +94,116 @@
     ".pk-r b,.pk-ev b{display:inline-block;min-width:76px;font:800 11px/1 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:#8a94a8}" +
     ".pk-ev a{color:#2f5f9e;font-weight:700}";
   window.PORTFOLIO = api;
+
+  /* ═══ ЧИТАБЕЛЬНІСТЬ: єдиний розмір і контраст тексту для всіх сайтів ═══
+     Підписи й дрібні позначки — не менші за 14 px, звичайний текст — 16–18 px,
+     блідий сірий чи бежевий текст стає темнішим. Заголовки не змінюються.
+     Щоб зробити текст ще більшим або меншим, правте лише праву колонку SIZES. */
+  var SIZES = [ /* було → стало, px */
+    [8, 14], [12, 14.5], [13, 15], [13.5, 16], [15, 16.5], [16, 17], [17, 18], [18, 18.5], [20, 20]
+  ];
+  var MIN = 14, CONTRAST = 8;
+  /* Точкові поправки там, де більшому тексту тісно */
+  var TWEAKS = ".dd small{letter-spacing:-.045em;margin-left:-4px;white-space:nowrap}.txt .kicker{white-space:normal!important}" +
+    "@media(max-width:700px){.plate{font-size:10px!important}}";
+  /* Сторінки портфоліо без kit.js: головний сайт застосовує правило до них, коли відкриває їх у вікні */
+  var ALSO = /^\/(Website-27|Stepin|Presentation|Test|SYP|pedagogical-system|intellect)\/|^\/(Math-5|Math-7|Physics-8|InTeractive|Lab-7|Lab-8|Lab-9|Lab-11|Laba-10|K-P|Online-whiteboard|Drobi)\/(index\.html)?$/; /* у навчальних сайтів — лише головні сторінки: ігри й лабораторні не чіпаємо */
+
+  function grow(z) {
+    if (z < SIZES[0][0] || z >= SIZES[SIZES.length - 1][0]) return z;
+    for (var i = 1; i < SIZES.length; i++) if (z <= SIZES[i][0]) {
+      var a = SIZES[i - 1], b = SIZES[i];
+      return Math.round((a[1] + (z - a[0]) * (b[1] - a[1]) / (b[0] - a[0])) * 10) / 10;
+    }
+    return z;
+  }
+  function growValue(v, rem) {
+    if (!v || /^(inherit|initial|unset|revert)/.test(v)) return v;
+    var m = /^([\d.]+)(px|rem)$/.exec(v);
+    if (m) { var z = m[1] * (m[2] === "rem" ? rem : 1), n = grow(z); return n === z ? v : n + "px"; }
+    m = /^([\d.]+)(em|%)$/.exec(v);
+    if (m) return m[1] / (m[2] === "%" ? 100 : 1) < 1 ? "max(" + MIN + "px, " + v + ")" : v;
+    if (/^(clamp|min|max)\(/.test(v)) return "max(" + MIN + "px, " + v.replace(/([\d.]+)(px|rem)\b/g, function (s, x, u) {
+      return grow(x * (u === "rem" ? rem : 1)) + "px"; }) + ")";
+    return v;
+  }
+  function rgb(v) {
+    var m = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(v = (v || "").trim());
+    if (m) { var h = m[1].length === 3 ? m[1].replace(/./g, "$&$&") : m[1]; return [0, 2, 4].map(function (i) { return parseInt(h.substr(i, 2), 16); }); }
+    m = /^rgb\((\d+), (\d+), (\d+)\)$/.exec(v);
+    return m ? [+m[1], +m[2], +m[3]] : null;
+  }
+  function onWhite(c) {
+    var l = c.map(function (x) { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); });
+    return 1.05 / (0.2126 * l[0] + 0.7152 * l[1] + 0.0722 * l[2] + 0.05);
+  }
+  /* Темнішає лише приглушений (сірий, бежевий) текст: яскраві акценти й світлий текст на темному не чіпаємо */
+  function darker(v) {
+    var c = rgb(v); if (!c) return null;
+    var hi = Math.max.apply(0, c), lo = Math.min.apply(0, c), k = onWhite(c);
+    if (k < 2.6 || k >= CONTRAST || (hi - lo) / (255 - Math.abs(hi + lo - 255)) > 0.36) return null;
+    while (onWhite(c) < CONTRAST) c = c.map(function (x) { return x * 0.96; });
+    return "rgb(" + c.map(Math.round).join(", ") + ")";
+  }
+  function inSvg(doc, sel) {
+    if (/\.issue$/.test(sel)) return true; /* кругла печатка-декор: більший напис не вміщується */
+    if (/(^|[\s,>])(text|tspan|textPath|svg)\b/.test(sel)) return true;
+    try { return [].some.call(doc.querySelectorAll(sel.replace(/::?(before|after|marker|placeholder)/g, "")), function (e) {
+      return e.ownerSVGElement && !e.closest("foreignObject") && /^(text|tspan|textPath|g)$/.test(e.localName); }); } catch (x) { return false; }
+  }
+  function fixRules(doc, rules, rem) {
+    for (var i = 0; i < rules.length; i++) {
+      var r = rules[i], st = r.style, v, n;
+      if (r.media && /^print$/.test(r.media.mediaText)) continue;
+      if (st && r.selectorText) {
+        v = st.getPropertyValue("font-size");
+        if (!v && (n = /(clamp\([^)]*\)|[\d.]+(?:px|rem))/.exec(st.getPropertyValue("font")))) v = n[1]; /* font:900 .72rem var(--f) */
+        if (v && (n = growValue(v, rem)) !== v && !inSvg(doc, r.selectorText))
+          st.setProperty("font-size", n, st.getPropertyPriority("font-size") || st.getPropertyPriority("font"));
+        if ((n = darker(st.getPropertyValue("color")))) st.setProperty("color", n, st.getPropertyPriority("color"));
+        if (/:root|^html|^body/.test(r.selectorText)) for (var j = 0; j < st.length; j++)
+          if (/^--(ink-?2|ink-soft|muted?|txt|text(-mid|-light)?)$/.test(st[j]) && (n = darker(st.getPropertyValue(st[j])))) st.setProperty(st[j], n);
+      }
+      if (r.cssRules && r.cssRules.length) fixRules(doc, r.cssRules, rem);
+    }
+  }
+  function readable(doc) {
+    var W = doc.defaultView; if (!W || !doc.body) return;
+    var rem = parseFloat(W.getComputedStyle(doc.documentElement).fontSize) || 16, did = false;
+    [].forEach.call(doc.styleSheets, function (s) {
+      if (s.__pkRead) return;
+      try { var rules = s.cssRules; s.__pkRead = true; fixRules(doc, rules, rem); did = true; } catch (e) {} /* шрифти з інших доменів */
+    });
+    [].forEach.call(doc.querySelectorAll('[style*="font-size"]'), function (e) {
+      if (e.__pkRead || e.ownerSVGElement) return; e.__pkRead = true;
+      var v = e.style.fontSize, n = growValue(v, rem); if (n !== v) e.style.fontSize = n;
+    });
+    if (did) W.dispatchEvent(new W.Event("resize"));
+  }
+  function watch(doc) {
+    if (doc.__pkWatch) return; doc.__pkWatch = true;
+    var tw = doc.createElement("style"); tw.textContent = TWEAKS; doc.head.appendChild(tw); if (tw.sheet) tw.sheet.__pkRead = true;
+    var W = doc.defaultView, queued = false;
+    function run() {
+      queued = false; readable(doc);
+      [].forEach.call(doc.querySelectorAll("iframe"), function (f) {
+        if (!f.__pkRead) { f.__pkRead = true; f.addEventListener("load", function () { frame(f); }); }
+        frame(f);
+      });
+    }
+    run();
+    W.addEventListener("load", run);
+    new W.MutationObserver(function () { if (!queued) { queued = true; W.requestAnimationFrame(run); } })
+      .observe(doc.documentElement, { childList: true, subtree: true });
+  }
+  function frame(f) {
+    try {
+      var d = f.contentDocument; if (!d || !d.body || d.readyState === "loading") return;
+      var p = d.location.pathname, a = api.repoOf(d.location.href);
+      if (d.location.host === location.host && (SITES[a] || ALSO.test(p))) watch(d);
+    } catch (e) {} /* сторонні сайти (Canva, Google) — недоступні */
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { watch(document); }); else watch(document);
 
   /* ── Сайт відкрито окремо: кнопка «← Портфоліо» і паспорт сторінки ── */
   var repo = api.repoOf(location.href);
